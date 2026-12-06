@@ -818,6 +818,22 @@ section.view{gap:30px}
 #miniL .ml-b[class*="cat-"].on svg{stroke:#fff}
 /* Cases « Ses classements » et « Tes joueurs dans les classements » */
 .rc-cell[class*="cat-"] .rc-cl svg{stroke:var(--c1)}
+
+/* ===== v91 : bandeau de l'accueil « Verre » ===== */
+.hero3{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;padding:26px 18px 18px;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);box-shadow:0 22px 44px -26px rgba(0,0,0,.95)}
+.hero3 .orb{position:absolute;border-radius:50%;filter:blur(40px);z-index:-1;pointer-events:none}
+.hero3 .o1{width:210px;height:210px;background:#2F7BFF;opacity:.72;left:-70px;top:-60px}
+.hero3 .o2{width:190px;height:190px;background:#FF8A2B;opacity:.45;right:-70px;bottom:-70px}
+.hero3-in{position:relative;display:flex;flex-direction:column;align-items:center}
+.hero3-emb{width:68px;height:68px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+.hero3-t{margin:12px 0 0;font-size:2rem;font-weight:850;letter-spacing:-.03em;line-height:1.05;color:#fff}
+.hero3-live{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:700;color:#d6e6ff;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12)}
+.hero3-live i{width:7px;height:7px;border-radius:50%;background:#3DDC97;box-shadow:0 0 8px #3DDC97;flex:none}
+.hero3-live.off i{background:#FFB547;box-shadow:0 0 8px #FFB547}.hero3-live.wait i{background:#8E9BAD;box-shadow:none}
+.seg.pills.hero3-seg{align-self:stretch;display:flex;gap:0;margin-top:18px;padding:4px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+.seg.pills.hero3-seg button{flex:1;padding:9px 0;border-radius:10px;border:0;background:transparent;color:#c9d3df;font-weight:700;font-size:.9rem}
+.seg.pills.hero3-seg button[aria-checked="true"]{background:#fff;color:#0B1220;border:0}
+.hero3 #segInfoaccueil{margin-top:10px;font-size:.78rem;color:#b9c6d6}
 </style>
 
 </head>
@@ -843,15 +859,16 @@ section.view{gap:30px}
   <section class="view" id="v-accueil">
     <div class="page-h"><h1>Accueil</h1><p>La ligue en un coup d'œil</p></div>
     <div class="mini" id="miniL" aria-hidden="true"></div>
-    <div class="hero2">
-      <div class="table-motif" aria-hidden="true"><i class="net"></i></div>
-      <div class="hero2-in">
-        <svg class="emb emb-b" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="ebgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B3E7C"/><stop offset="1" stop-color="#091631"/></linearGradient><radialGradient id="eglb" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#4C9BFF" stop-opacity=".55"/><stop offset="1" stop-color="#4C9BFF" stop-opacity="0"/></radialGradient><radialGradient id="eab" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CC2FF"/><stop offset=".6" stop-color="#2F7BF0"/><stop offset="1" stop-color="#1A4FC4"/></radialGradient><radialGradient id="ebb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFC48A"/><stop offset=".6" stop-color="#F07A2E"/><stop offset="1" stop-color="#C4531A"/></radialGradient><linearGradient id="ewb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E7B57A"/><stop offset="1" stop-color="#B07A3E"/></linearGradient><radialGradient id="ebab" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#D2DFF2"/></radialGradient></defs><rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#ebgb)"/><rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#eglb)"/><rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="none" stroke="#7DB4FF" stroke-opacity=".45"/><g transform="translate(20 29) rotate(-40) scale(.86)"><path d="M-4.4 8 L4.4 8 L5.2 27 Q0 30.5 -5.2 27 Z" fill="url(#ewb)"/><path d="M-4.6 8 L4.6 8 L4.8 12 L-4.8 12 Z" fill="#000" opacity=".25"/><ellipse cx="0" cy="-4" rx="12.5" ry="13.5" fill="#0B1220" opacity=".55" transform="translate(1 1.5)"/><ellipse cx="0" cy="-4" rx="12.5" ry="13.5" fill="url(#eab)"/><ellipse cx="0" cy="-4" rx="12.5" ry="13.5" fill="none" stroke="#0B1220" stroke-opacity=".55" stroke-width="1.6"/><ellipse cx="-4" cy="-9.5" rx="5" ry="2.8" fill="#fff" opacity=".35" transform="rotate(-20 -4 -9.5)"/></g><g transform="translate(44 29) rotate(40) scale(.86)"><path d="M-4.4 8 L4.4 8 L5.2 27 Q0 30.5 -5.2 27 Z" fill="url(#ewb)"/><path d="M-4.6 8 L4.6 8 L4.8 12 L-4.8 12 Z" fill="#000" opacity=".25"/><ellipse cx="0" cy="-4" rx="12.5" ry="13.5" fill="#0B1220" opacity=".55" transform="translate(1 1.5)"/><ellipse cx="0" cy="-4" rx="12.5" ry="13.5" fill="url(#ebb)"/><ellipse cx="0" cy="-4" rx="12.5" ry="13.5" fill="none" stroke="#0B1220" stroke-opacity=".55" stroke-width="1.6"/><ellipse cx="-4" cy="-9.5" rx="5" ry="2.8" fill="#fff" opacity=".35" transform="rotate(-20 -4 -9.5)"/></g><circle cx="32" cy="12" r="6.4" fill="#fff" opacity=".2"/><circle cx="32" cy="12" r="4.5" fill="url(#ebab)"/></svg>
-        <div class="hero2-txt"><span class="hero-k">H2H · Statistiques</span><div class="hero-t">Pro League <span>Russie</span></div><div class="hero-s">Mini-tournois de tennis de table, face-à-face et classements</div><div class="hero-tags"><span>Tennis de table</span><span>Poules de 4 ou 5</span><span>Saison 2026</span></div></div>
+    <div class="hero3">
+      <i class="orb o1" aria-hidden="true"></i><i class="orb o2" aria-hidden="true"></i>
+      <div class="hero3-in">
+        <svg class="hero3-emb" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="ebgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B3E7C"/><stop offset="1" stop-color="#091631"/></linearGradient><radialGradient id="eglb" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#4C9BFF" stop-opacity=".55"/><stop offset="1" stop-color="#4C9BFF" stop-opacity="0"/></radialGradient><radialGradient id="eab" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CC2FF"/><stop offset=".6" stop-color="#2F7BF0"/><stop offset="1" stop-color="#1A4FC4"/></radialGradient><radialGradient id="ebb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFC48A"/><stop offset=".6" stop-color="#F07A2E"/><stop offset="1" stop-color="#C4531A"/></radialGradient><linearGradient id="ewb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E7B57A"/><stop offset="1" stop-color="#B07A3E"/></linearGradient><radialGradient id="ebab" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#D2DFF2"/></radialGradient></defs><rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#ebgb)"/><rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#eglb)"/><rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="none" stroke="#7DB4FF" stroke-opacity=".45"/><g transform="translate(20 29) rotate(-40) scale(.86)"><path d="M-4.4 8 L4.4 8 L5.2 27 Q0 30.5 -5.2 27 Z" fill="url(#ewb)"/><path d="M-4.6 8 L4.6 8 L4.8 12 L-4.8 12 Z" fill="#000" opacity=".25"/><ellipse cx="0" cy="-4" rx="12.5" ry="13.5" fill="#0B1220" opacity=".55" transform="translate(1 1.5)"/><ellipse cx="0" cy="-4" rx="12.5" ry="13.5" fill="url(#eab)"/><ellipse cx="0" cy="-4" rx="12.5" ry="13.5" fill="none" stroke="#0B1220" stroke-opacity=".55" stroke-width="1.6"/><ellipse cx="-4" cy="-9.5" rx="5" ry="2.8" fill="#fff" opacity=".35" transform="rotate(-20 -4 -9.5)"/></g><g transform="translate(44 29) rotate(40) scale(.86)"><path d="M-4.4 8 L4.4 8 L5.2 27 Q0 30.5 -5.2 27 Z" fill="url(#ewb)"/><path d="M-4.6 8 L4.6 8 L4.8 12 L-4.8 12 Z" fill="#000" opacity=".25"/><ellipse cx="0" cy="-4" rx="12.5" ry="13.5" fill="#0B1220" opacity=".55" transform="translate(1 1.5)"/><ellipse cx="0" cy="-4" rx="12.5" ry="13.5" fill="url(#ebb)"/><ellipse cx="0" cy="-4" rx="12.5" ry="13.5" fill="none" stroke="#0B1220" stroke-opacity=".55" stroke-width="1.6"/><ellipse cx="-4" cy="-9.5" rx="5" ry="2.8" fill="#fff" opacity=".35" transform="rotate(-20 -4 -9.5)"/></g><circle cx="32" cy="12" r="6.4" fill="#fff" opacity=".2"/><circle cx="32" cy="12" r="4.5" fill="url(#ebab)"/></svg>
+        <h2 class="hero3-t">Pro League Russie</h2>
+        <div class="hero3-live" id="heroLive"><i aria-hidden="true"></i><span>Chargement de la base…</span></div>
+        <div class="seg pills hero3-seg" role="radiogroup" aria-label="Période" data-seg="accueil"><button type="button" role="radio" data-n="7">7 jours</button><button type="button" role="radio" data-n="30">30 jours</button><button type="button" role="radio" data-n="0">Tout</button></div>
+        <div class="period" id="segInfoaccueil"></div>
       </div>
     </div>
-    <div class="seg pills" role="radiogroup" aria-label="Période" data-seg="accueil"><button type="button" role="radio" data-n="7">7 jours</button><button type="button" role="radio" data-n="30">30 jours</button><button type="button" role="radio" data-n="0">Tout</button></div>
-    <div class="period" id="segInfoaccueil"></div>
     <div id="homeOut"></div>
   </section>
 
@@ -973,7 +990,7 @@ section.view{gap:30px}
   <section class="view" id="v-donnees" hidden>
     <div class="page-h"><h1>Données</h1><p>Connexion, base de matchs et exports</p></div>
     <div id="dataOut"></div>
-    <p class="small muted appver">Version de l'appli indépendante : <b>90</b> du 06/12/2026</p>
+    <p class="small muted appver">Version de l'appli indépendante : <b>91</b> du 06/12/2026</p>
   </section>
 </div>
 </main>
@@ -3667,6 +3684,20 @@ async function initDonnees() {
 }
 
 if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+
+/* v91 : indicateur de fraîcheur dans le bandeau de l'accueil (proposition C · Verre) */
+function majHeroLive() {
+  var b = document.getElementById('heroLive'); if (!b) return;
+  var t = b.querySelector('span'), n = (typeof ALL !== 'undefined' && ALL) ? ALL.length : 0;
+  var sync = typeof DERNIERE_SYNC !== 'undefined' ? DERNIERE_SYNC : 0;
+  var hh = function (d) { return new Date(d).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); };
+  b.classList.remove('off', 'wait');
+  if (!n) { b.classList.add('wait'); t.textContent = typeof loaded !== 'undefined' && loaded ? 'Aucun match en base' : 'Chargement de la base…'; return; }
+  if (sync) t.textContent = 'Base à jour · ' + hh(sync) + ' · ' + nfr(n) + ' matchs';
+  else { b.classList.add('off'); t.textContent = 'Copie locale · ' + nfr(n) + ' matchs'; }
+}
+(function () { var f = renderHome; renderHome = function () { var r = f.apply(this, arguments); try { majHeroLive(); } catch (e) {} return r; }; })();
+setInterval(function () { try { majHeroLive(); } catch (e) {} }, 60000);
 </script>
 </body>
 </html>

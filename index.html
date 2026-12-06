@@ -60,6 +60,24 @@ nav.tabs a[aria-current="page"]{background:var(--acc-fill);color:#fff;box-shadow
 .pick{display:flex;flex-direction:column;gap:6px;min-width:0}
 .pick .label.a{color:var(--a)} .pick .label.b{color:var(--b)}
 .label .cur{color:var(--ink);text-transform:none;letter-spacing:0;font-weight:600;font-size:.92rem;margin-left:6px}
+.rec{margin:12px 0 4px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,rgba(232,193,92,.16),rgba(232,193,92,.04));border:1px solid rgba(232,193,92,.42);text-align:center}
+.rec.rec-on{box-shadow:0 0 0 2px rgba(232,193,92,.35),0 0 18px rgba(232,193,92,.25)}
+.rec-h{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.rec-h svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.rec-h em{font-style:normal;letter-spacing:.02em;text-transform:none;background:var(--gold);color:#1a1405;border-radius:999px;padding:1px 8px;margin-left:4px}
+.rec-v{margin-top:4px;font-size:.92rem;color:var(--ink)}.rec-v b{font-size:1.5rem;color:var(--gold);margin-right:2px}
+.rec-w a,.rec-c a{color:var(--ink);font-weight:700;text-decoration:none}
+.rec-c{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(232,193,92,.3)}
+.rec-s{font-size:.75rem;color:var(--muted)}
+.rec-n,.rec-d,.rec-cl,.rec-cv{display:block}
+.rec-n{font-size:.95rem;margin-top:2px}.rec-d{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.rec-cl{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rec-cv{margin-top:2px;font-size:.9rem;color:var(--ink)}.rec-cv b{color:var(--ink);margin:0 4px}
+.rec-cv i{font-style:normal;font-size:.75rem;font-weight:700;white-space:nowrap;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted)}
+.rec-cv i.ok{background:var(--gold);color:#1a1405}
+.hero-note{margin:8px 0 0;text-align:center;font-size:.72rem;color:var(--muted);position:relative}
+.label .cur a.cur-a{color:inherit;text-decoration:none}.label .cur .cur-chev{color:var(--acc);margin-left:4px;font-weight:700}
+.empty a.empty-p{display:inline;color:var(--acc);text-decoration:none;font-weight:600}
 .combo{position:relative}
 .combo input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 40px 11px 12px;width:100%;min-width:0}
 .combo input::placeholder{color:var(--muted)}
@@ -146,6 +164,8 @@ button.key.kbtn[aria-expanded="true"] .kchev{color:#fff;transform:rotate(90deg)}
 /* Navigation rapide (v55) */
 .fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:8px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .18s,transform .18s,visibility .18s}
 .fab.on{opacity:1;visibility:visible;transform:none}
+.fab-back{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:31;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .18s,transform .18s,visibility .18s}
+.fab-back.on{opacity:1;visibility:visible;transform:none}
 .fab-b{display:inline-flex;align-items:center;gap:6px;height:46px;min-width:46px;justify-content:center;padding:0 14px;border-radius:999px;border:1px solid var(--sel-line);background:rgba(14,30,58,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:inherit;font-weight:700;font-size:.88rem;box-shadow:0 10px 24px rgba(0,0,0,.55)}
 .fab-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .fab-b:active{transform:scale(.96)}
@@ -157,7 +177,9 @@ button.key.kbtn[aria-expanded="true"] .kchev{color:#fff;transform:rotate(90deg)}
 .sheet-l{overflow-y:auto;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}
 .sec-go{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700}
 .sec-go span{color:var(--acc);font-weight:800}
-#miniL{gap:0;padding:0 2px;justify-content:space-between}
+#miniL{gap:0;padding:4px 2px 5px;flex-direction:column;align-items:stretch;height:auto;min-height:48px;margin-bottom:-74px}
+#miniL .ml-row{display:flex;justify-content:space-between;width:100%}
+#miniL .ml-cur{text-align:center;font-size:.72rem;color:var(--muted);padding-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#miniL .ml-cur b{color:var(--ink)}
 #miniL .ml-b{flex:1 1 0;min-width:0;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:9px;background:none;color:var(--muted);font:inherit;font-size:.5rem;font-weight:700;padding:0}
 #miniL .ml-b svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #miniL .ml-b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -611,6 +633,32 @@ sup{font-size:.62em;line-height:0}
 .lb-tiles button:active{transform:scale(.97)}
 .lb-tiles button[aria-selected="true"]{background:var(--acc-fill);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-glow)}
 .lb-tiles button[aria-selected="true"] svg{stroke:#fff}
+/* v82 : tuiles de catégories plus lisibles */
+.lb-tiles{gap:10px}
+.lb-tiles button{min-height:84px;gap:8px;padding:12px 3px;background:linear-gradient(180deg,var(--surface),var(--bg));border-color:rgba(120,150,200,.28);font-size:.98rem;font-weight:800;letter-spacing:.01em}
+.lb-tiles button>span{font-size:clamp(.8rem,3.75vw,.93rem);font-weight:800;line-height:1.15;white-space:nowrap;letter-spacing:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.lb-tiles button svg{width:22px;height:22px;box-sizing:content-box;padding:7px;border-radius:12px;background:rgba(80,140,255,.14)}
+.lb-tiles button[aria-selected="true"] svg{background:rgba(255,255,255,.18)}
+.lb-tiles button[data-lb="gen"]{min-height:58px;gap:12px}
+.lb-tiles button[data-lb="gen"]>span{font-size:1.08rem}
+.lb-head{text-align:center;margin:0 0 12px}
+/* v84 : titre de chaque onglet, titres de blocs */
+.av{overflow:hidden}.av .av-img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.ph-photo{display:flex;justify-content:center;gap:8px;margin:10px 0 2px}
+.ph-pb{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--acc);background:rgba(80,140,255,.12);color:var(--ink);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.ph-pb.ghost{border-color:var(--line);background:none;color:var(--muted)}
+#photosPanel .row-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.page-h{text-align:center;margin:2px 0 12px}.page-h h1{display:block;margin:0;font-size:1.45rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.page-h h1::after{content:"";display:block;width:36px;height:3px;border-radius:2px;background:var(--acc);margin:6px auto 0}
+.page-h p{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
+.duel-h .sec-h{align-items:center;text-align:center;margin:4px 0 8px}
+#dayPanel .sel-t{display:block;margin-bottom:8px}
+/* v83 : grille sur 6 colonnes ; une dernière rangée incomplète s'étire sur toute la largeur */
+.lb-tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+.lb-tiles button{grid-column:span 2}
+.lb-tiles button[data-lb="gen"]{grid-column:1/-1}
+.lb-tiles button:nth-child(3n+2):nth-last-child(2),.lb-tiles button:nth-child(3n+2):nth-last-child(2)+button{grid-column:span 3}
+.lb-tiles button:nth-child(3n+2):last-child{grid-column:1/-1}
 /* Ligne de la catégorie affichée dans le récapitulatif */
 table.recap td:first-child{white-space:normal}
 table.recap .rc-ico{display:inline-flex;vertical-align:-4px;margin-right:6px}
@@ -671,6 +719,9 @@ table.recap tr.on td b{font-size:1.12rem}
 .vd{display:flex;gap:2px;width:100%;height:16px;margin-top:6px;border-radius:5px;overflow:hidden}
 .vd i{display:flex;align-items:center;justify-content:center;min-width:16px;font-style:normal;font-size:.62rem;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
 .vd i.g{background:#1F9E8A}.vd i.r{background:#D9503F}
+.st-leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:5px;font-size:.66rem;color:var(--muted)}
+.st-leg>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;margin-right:8px}.st-leg i{display:inline-block;width:9px;height:9px;border-radius:2px}.st-leg i.g{background:#1F9E8A}.st-leg i.r{background:#D9503F}
+.st-leg.n i.g{background:var(--acc-fill)}.st-leg.n i.r{background:rgba(255,255,255,.16)}
 .stiles.odd .stile:first-child .vd{flex-basis:100%}
 .vd.ab i.g{background:var(--a-fill)}.vd.ab i.r{background:var(--b-fill)}
 .vd.n i.g{background:var(--acc-fill)}.vd.n i.r{background:rgba(255,255,255,.16)}
@@ -721,6 +772,7 @@ table.recap tr.on td b{font-size:1.12rem}
 
 
   <section class="view" id="v-accueil">
+    <div class="page-h"><h1>Accueil</h1><p>La ligue en un coup d'œil</p></div>
     <div class="mini" id="miniL" aria-hidden="true"></div>
     <div class="hero2">
       <div class="table-motif" aria-hidden="true"><i class="net"></i></div>
@@ -735,6 +787,7 @@ table.recap tr.on td b{font-size:1.12rem}
   </section>
 
   <section class="view" id="v-h2h" hidden>
+    <div class="page-h"><h1>Face-à-face</h1><p>Compare deux joueurs</p></div>
     <div class="mini" id="miniH" aria-hidden="true"></div>
     <div class="panel sel"><span class="sel-t">Sélection</span>
       <div class="pickers">
@@ -748,6 +801,7 @@ table.recap tr.on td b{font-size:1.12rem}
   </section>
 
   <section class="view" id="v-joueur" hidden>
+    <div class="page-h"><h1>Fiche joueur</h1><p>Toutes les statistiques d'un joueur</p></div>
     <div class="mini" id="miniP" aria-hidden="true"></div>
     <div class="panel sel"><span class="sel-t">Sélection</span>
       <div class="pick"><label class="label" for="inP">Joueur<span class="cur" id="curP"></span></label><div class="combo"><button type="button" class="field" id="inP" data-pick="P">Touche pour choisir</button><button class="clr" type="button" data-clear="P" aria-label="Désélectionner le joueur">×</button></div></div>
@@ -757,15 +811,18 @@ table.recap tr.on td b{font-size:1.12rem}
   </section>
 
   <section class="view" id="v-tournois" hidden>
+    <div class="page-h"><h1>Tournois</h1><p>Les mini-tournois, jour par jour</p></div>
     <div id="tourSummary"></div>
     <div class="mini" id="miniT" aria-hidden="true"></div>
     <div class="panel" id="dayPanel">
-      <label class="pick" for="selDay"><span class="label">Jour</span><select id="selDay"></select></label>
+      <span class="sel-t">Choix du jour</span>
+      <label class="pick" for="selDay"><span class="label">Jour affiché</span><select id="selDay"></select></label>
     </div>
     <div id="tourOut"></div>
   </section>
 
   <section class="view" id="v-importer" hidden>
+    <div class="page-h"><h1>Importer</h1><p>Ajouter des résultats copiés du site</p></div>
     <div class="panel">
       <h2>Ajouter des résultats</h2>
       <p class="small muted" style="margin:0">Sur la page des résultats, sélectionne tout le bloc et copie-le, puis colle ici. Les deux présentations du site sont reconnues (avec la ligne «&nbsp;Pro League. Russie&nbsp;», ou sous le titre «&nbsp;Pro League&nbsp;») ; seuls ces matchs sont retenus, «&nbsp;Pro League. Tchèquie&nbsp;» et les autres compétitions sont écartées. Un match déjà en base n'est pas ajouté deux fois. Le site affiche ses heures selon le pays de connexion (Paris, Europe de l'Est, Moscou ou Bakou) : la base est tenue en heure de Moscou et chaque collage est converti. Sans preuve suffisante, l'appli te demande de choisir.</p>
@@ -781,6 +838,7 @@ table.recap tr.on td b{font-size:1.12rem}
   </section>
 
   <section class="view" id="v-aide" hidden>
+    <div class="page-h"><h1>Aide</h1><p>Mode d'emploi de l'appli</p></div>
     <div class="panel">
       <h2>Importer en un geste depuis Safari</h2>
       <p class="help">Un raccourci iPhone «&nbsp;Importer vers H2H&nbsp;» s'ajoute au menu Partager de Safari. Il envoie tout le texte de la page de résultats ouverte à ton script Google. Le script garde les matchs de la Pro League russe, détecte le fuseau horaire, écarte les doublons et les écrit dans ta feuille. Une notification résume l'import. Ensuite, ouvre H2H : l'appli se met à jour seule.</p>
@@ -844,12 +902,14 @@ table.recap tr.on td b{font-size:1.12rem}
   </section>
 
   <section class="view" id="v-donnees" hidden>
+    <div class="page-h"><h1>Données</h1><p>Connexion, base de matchs et exports</p></div>
     <div id="dataOut"></div>
-    <p class="small muted appver">Version de l'appli indépendante : <b>73</b> du 12/11/2026</p>
+    <p class="small muted appver">Version de l'appli indépendante : <b>86</b> du 06/12/2026</p>
   </section>
 </div>
 </main>
 <!-- Navigation rapide (v55) : sections de la page et retour en haut -->
+<button type="button" id="fabBack" class="fab-b fab-back" aria-label="Revenir à l'étape précédente" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Retour</span></button>
 <div class="fab" id="fab" aria-hidden="true">
   <button type="button" id="fabSec" class="fab-b fab-sec" aria-label="Aller à une section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sections</span></button>
   <button type="button" id="fabUp" class="fab-b" aria-label="Revenir en haut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -1021,7 +1081,7 @@ function parseResults(text, opts) {
       continue;
     }
     // Ligne de catégorie (« Setka Cup. Mexico », « Pro League. Russie ») : sans chiffres, avec un point séparateur.
-    if (/^[^\d:]{3,80}$/.test(l) && /\.\s/.test(l) && !/match de|hall|finale|place/i.test(l)) header = l;
+    if (/^[^\d:]{3,80}$/.test(l) && !/match de|hall|finale|place/i.test(l) && !/^win$/i.test(l) && l !== '/') header = l; // v1.4 : un titre sans point (« Pro League ») remplace aussi la catégorie précédente (« Masters. Russie »)
     // Titre de section (format 2) : dernière ligne de texte lue hors d'un match (« Pro League », « Setka Cup. Mexico »…)
     if (/^[^\d:]{3,80}$/.test(l) && !/^win$/i.test(l) && l !== '/') section = l;
   }
@@ -1405,8 +1465,9 @@ function renderH2H() {
   $('segInfoh2h').textContent = tous.length ? libelleN(NB.h2h, tous.length, 'confrontation') : '';
   var oa = overall(A, NB.h2h), ob = overall(B, NB.h2h);
   if (!list.length) {
-    out.innerHTML = '<div class="panel empty"><b>Aucune confrontation en base</b> entre ces deux joueurs.<br>' +
-      esc(A) + ' : ' + oa.w + ' V sur ' + oa.n + ' · ' + esc(B) + ' : ' + ob.w + ' V sur ' + ob.n + '</div>';
+    out.innerHTML = '<div class="panel empty"><b>Aucune confrontation en base</b> entre ces deux joueurs.' +
+      '<span class="empty-l"><a href="#joueur" class="empty-p" data-p="' + esc(A) + '">' + esc(A) + ' ›</a> : ' + oa.w + ' V sur ' + oa.n + '</span>' +
+      '<span class="empty-l"><a href="#joueur" class="empty-p" data-p="' + esc(B) + '">' + esc(B) + ' ›</a> : ' + ob.w + ' V sur ' + ob.n + '</span></div>';
     return;
   }
   var s = { wA: 0, wB: 0, sA: 0, sB: 0, pA: 0, pB: 0, d5A: 0, d5B: 0, tA: 0, tB: 0, f1A: 0, f1B: 0, ns: 0, finA: 0, finB: 0 };
@@ -1455,7 +1516,7 @@ function renderH2H() {
   var rowsH = list.map(function (m) { return matchRow(m, A, false); });
   var renc = '<div class="panel">' + secH('Rencontres', 'point de vue de ' + esc(A) + ' · la plus récente en premier') + '<div class="matches tinted">' + rowsH.slice(0, 3).join('') +
     (rowsH.length > 3 ? '<details class="rencs"><summary>Voir les ' + (rowsH.length - 3) + ' autre' + (rowsH.length > 4 ? 's' : '') + ' rencontre' + (rowsH.length > 4 ? 's' : '') + ' <span class="kchev" aria-hidden="true">›</span></summary><div class="matches tinted">' + rowsH.slice(3).join('') + '</div></details>' : '') + '</div></div>';
-  var html = duelCard(A, B, s.wA, s.wB) + renc + '<div class="panel">' + secH('Points clés', 'touche une tuile pour voir les matchs') + keysRow(keys) + '<div id="kfOutH" hidden></div>' +
+  var html = '<div class="duel-h">' + secH('Bilan des confrontations', list.length + ' confrontation' + (list.length > 1 ? 's' : '') + ' prise' + (list.length > 1 ? 's' : '') + ' en compte · victoires de chacun') + '</div>' + duelCard(A, B, s.wA, s.wB) + renc + '<div class="panel">' + secH('Points clés', 'touche une tuile pour voir les matchs') + keysRow(keys) + '<div id="kfOutH" hidden></div>' +
     '<div class="period">' + (NB.h2h && tous.length > n ? n + ' dernières confrontations sur ' + tous.length : n + ' confrontation' + (n > 1 ? 's' : '') + ' au total') + ' · dernière le ' + esc(fmtDayY.format(dUTC(list[0].date))) + '</div>';
   if (n < 5) html += '<div class="note">Échantillon faible : ' + n + ' match' + (n > 1 ? 's' : '') + '. Un bilan sur si peu de rencontres dit peu de chose de la suivante.</div>';
   html += '</div><div class="panel">' +
@@ -1716,6 +1777,7 @@ function renderData() {
       return '<tr><td>' + esc(fmtDayY.format(dUTC(d))) + '</td><td class="num">' + l.length + '</td><td class="num">' +
         l.filter(function (m) { return m.phase === 'Finale'; }).length + '</td><td class="num">' + Object.keys(pl).length + '</td></tr>';
     }).join('') + '</tbody></table></div></div>';
+  html += photosPanel();
   out.innerHTML = html;
 }
 var xlsxPret = null;
@@ -2029,7 +2091,10 @@ function poolFor(k) {
 }
 function syncInput(k) {
   var cur = $('cur' + k);
-  if (cur) cur.textContent = SEL[k] ? ' · ' + SEL[k] : '';
+  if (!cur) return;
+  // v75 : dans le face-à-face, le nom choisi (A ou B) ouvre la fiche du joueur
+  if (SEL[k] && (k === 'A' || k === 'B')) cur.innerHTML = ' · <a href="#joueur" class="cur-a" data-p="' + esc(SEL[k]) + '" aria-label="Fiche de ' + esc(SEL[k]) + '">' + esc(SEL[k]) + '<span class="cur-chev" aria-hidden="true">›</span></a>';
+  else cur.textContent = SEL[k] ? ' · ' + SEL[k] : '';
 }
 function closeList(k) {
   var ls = $('ls' + k); ls.hidden = true; ls.innerHTML = '';
@@ -2502,21 +2567,21 @@ function renderHome() {
     return { n: n, w: w, q: tw / IDX[n].length, d: (10 - w) + ' défaite' + (10 - w > 1 ? 's' : '') + ' sur les 10 derniers' };
   }).sort(function (x, y) { return y.w - x.w || y.q - x.q || x.n.localeCompare(y.n, 'fr'); });
   var LB = [
-    { id: 'gen', tab: 'Général', ico: 'list', titre: 'Classement général', note: 'Cote de performance (Elo) · au moins ' + ELO_MIN_CLASSE + ' matchs · évolution depuis ' + (jours ? 'le début de la période' : 'la veille'),
+    { id: 'gen', seuil: ELO_MIN_CLASSE + ' matchs minimum', tous: Object.keys(ELOH).length, tab: 'Général', ico: 'list', titre: 'Classement général', note: 'Cote de performance (Elo) · au moins ' + ELO_MIN_CLASSE + ' matchs · évolution depuis ' + (jours ? 'le début de la période' : 'la veille'),
       items: gen.map(function (x, i) { var wl = IDX[x.n].filter(function (m) { return pv(m, x.n).won; }).length; return { n: x.n, v: String(Math.round(x.r)), d: evol(x.n, i + 1) + ' ' + wl + '–' + (x.k - wl), b: rMax > rMin ? (x.r - rMin) / (rMax - rMin) * 0.9 + 0.1 : 1 }; }) },
-    { id: 'fin', tab: 'Finales', ico: 'medal', titre: 'Rois des phases finales', note: 'Finales et matchs de 3e place · au moins 3 · rang pondéré par le volume',
+    { id: 'fin', seuil: '3 matchs de phase finale minimum', tab: 'Finales', ico: 'medal', titre: 'Rois des phases finales', note: 'Finales et matchs de 3e place · au moins 3 · rang pondéré par le volume',
       items: parTaux(3, 'cn', 'cw')(S).map(function (x) { return { n: x.n, v: pct(x.s.cw, x.s.cn), d: x.s.cw + '–' + (x.s.cn - x.s.cw) + ' · ' + x.s.tit + ' titre' + (x.s.tit > 1 ? 's' : ''), b: x.s.cw / x.s.cn }; }) },
     { id: 'tit', tab: 'Titres', ico: 'cup', titre: 'Les plus titrés', note: 'Finales gagnées sur la période',
       items: titres.map(function (n) { return { n: n, v: String(S[n].tit), d: 'sur ' + S[n].trn + ' tournoi' + (S[n].trn > 1 ? 's' : ''), b: S[n].tit / maxTit }; }) },
-    { id: 'cinq', tab: '5e set', ico: 'five', titre: 'Maîtres du 5e set', note: 'Matchs en 5 sets · au moins 3 · rang pondéré par le volume',
+    { id: 'cinq', seuil: '3 matchs en 5 sets minimum', tab: '5e set', ico: 'five', titre: 'Maîtres du 5e set', note: 'Matchs en 5 sets · au moins 3 · rang pondéré par le volume',
       items: parTaux(3, 'fn', 'fw')(S).map(function (x) { return { n: x.n, v: pct(x.s.fw, x.s.fn), d: x.s.fw + '–' + (x.s.fn - x.s.fw) + ' au 5e set', b: x.s.fw / x.s.fn }; }) },
-    { id: 'men', tab: 'Mental', ico: 'shield', titre: 'Les plus solides en prolongation', note: 'Sets gagnés à partir de 12-10 (11-9 exclu) · au moins 5 sets · rang pondéré par le volume',
+    { id: 'men', seuil: '5 sets en prolongation minimum', tab: 'Mental', ico: 'shield', titre: 'Les plus solides en prolongation', note: 'Sets gagnés à partir de 12-10 (11-9 exclu) · au moins 5 sets · rang pondéré par le volume',
       items: parTaux(5, 'pn', 'pw')(S).map(function (x) { return { n: x.n, v: pct(x.s.pw, x.s.pn), d: x.s.pw + ' sur ' + x.s.pn + ' set' + (x.s.pn > 1 ? 's' : '') + ' en prolongation', b: x.s.pw / x.s.pn }; }) },
-    { id: 'rem', tab: 'Remontées', ico: 'up', titre: 'Rois de la remontée', note: 'Gagnés après avoir perdu le 1er set · au moins 3 fois · rang pondéré',
+    { id: 'rem', seuil: '3 cas minimum', tab: 'Remontées', ico: 'up', titre: 'Rois de la remontée', note: 'Gagnés après avoir perdu le 1er set · au moins 3 fois · rang pondéré',
       items: parTaux(3, 'ln', 'lw')(S).map(function (x) { return { n: x.n, v: pct(x.s.lw, x.s.ln), d: x.s.lw + ' sur ' + x.s.ln + (x.s.r02 ? ' · ' + x.s.r02 + ' depuis 0-2' : ''), b: x.s.lw / x.s.ln }; }) },
-    { id: 'pct', tab: '% victoires', ico: 'pct', titre: 'Meilleur % de victoires', note: 'Au moins 10 matchs · rang pondéré par le volume',
+    { id: 'pct', seuil: '10 matchs minimum', tab: '% victoires', ico: 'pct', titre: 'Meilleur % de victoires', note: 'Au moins 10 matchs · rang pondéré par le volume',
       items: parTaux(10, 'n', 'w')(S).map(function (x) { return { n: x.n, v: pct(x.s.w, x.s.n), d: x.s.w + '–' + (x.s.n - x.s.w), b: x.s.w / x.s.n }; }) },
-    { id: 'for', tab: 'Forme', ico: 'pulse', titre: 'Les mieux en forme', note: 'Victoires sur les 10 derniers matchs, toutes périodes · au moins 10 matchs · départage au % de victoires',
+    { id: 'for', seuil: '10 matchs minimum', tous: Object.keys(IDX).length, tab: 'Forme', ico: 'pulse', titre: 'Les mieux en forme', note: 'Victoires sur les 10 derniers matchs, toutes périodes · au moins 10 matchs · départage au % de victoires',
       items: formeLb.map(function (x) { return { n: x.n, v: x.w + '<small>/10</small>', d: x.d, b: x.w / 10 }; }) },
     { id: 'ser', tab: 'Séries', ico: 'fire', titre: 'Séries en cours', note: 'Victoires d\'affilée, toutes périodes',
       items: series.map(function (x) { return { n: x.n, v: String(x.s.n), d: 'dernier match le ' + fmtDay.format(dUTC(IDX[x.n][0].date)), b: x.s.n / maxSer }; }) }
@@ -2548,7 +2613,7 @@ function renderHome() {
     if (!it) return '<div class="c c' + r + '"></div>';
     var p = splitName(it.n);
     var sl = selDe(it.n);
-    return '<div class="c c' + r + (sl ? ' c-sel' : '') + '">' + (sl ? '<span class="c-tag">Sélection</span>' : '') + '<span class="av g' + r + (sl ? ' sel' + sl.k[0] : '') + '">' + esc(initiales(it.n)) + '</span>' + (sl ? '<span class="mks">' + marques(it.n) + '</span>' : '') +
+    return '<div class="c c' + r + (sl ? ' c-sel' : '') + '">' + (sl ? '<span class="c-tag">Sélection</span>' : '') + '<span class="av g' + r + (sl ? ' sel' + sl.k[0] : '') + '">' + avIn(it.n) + '</span>' + (sl ? '<span class="mks">' + marques(it.n) + '</span>' : '') +
       '<span class="fn">' + esc(p[0]) + '</span><a href="#joueur" data-p="' + esc(it.n) + '">' + esc(p[1]) +
       '</a><span class="v">' + it.v + '</span><span class="dd">' + it.d + '</span><span class="bar' + r + '"><b>' + r + '</b></span></div>';
   }
@@ -2577,16 +2642,17 @@ function renderHome() {
     }).join('');
   }
   LBG = { LB: LB, li: lbLi, rang: rangDe, hors: HORS };
-  LB_NAV = LB.map(function (l) { return { id: l.id, tab: l.tab, ico: l.ico }; });
-  var board = '<div class="panel" id="boardPanel"><div class="lb-tiles" role="tablist" aria-label="Catégories de classement">' + LB.map(function (l) {
+  LB_NAV = LB.map(function (l) { return { id: l.id, tab: l.tab, ico: l.ico, titre: l.titre }; });
+  var board = '<div class="panel" id="boardPanel"><div class="sec-h lb-head"><span class="sel-t">Classements</span><span class="sec-sub">Touche une catégorie pour afficher son classement</span></div><div class="lb-tiles" role="tablist" aria-label="Catégories de classement">' + LB.map(function (l) {
       return '<button type="button" role="tab" data-lb="' + l.id + '" aria-selected="' + (l === cur) + '">' + ICO_LB[l.ico] + '<span>' + esc(l.tab) + '</span></button>'; }).join('') + '</div>' +
     '<div class="lb-t">' + ICO_LB[cur.ico] + '<h2>' + esc(cur.titre) + '</h2></div><div class="small muted">' + esc(cur.note) + '</div>' +
+    recBox(cur.id, S, jours) +
     (top.length ? '<div class="pod3">' + podCol(top[1], 2) + podCol(top[0], 1) + podCol(top[2], 3) + '</div>' +
       '<ol class="lbr">' + top.slice(3, 5).map(function (it, i) { return lbLi(it, i + 4); }).join('') + suiteSel() + (LB_FULL ? '' : nonClasses()) + '</ol>' + fullRows()
       : '<div class="lb-empty">Pas encore assez de données pour ce classement.</div>' + (nonClasses() ? '<ol class="lbr">' + nonClasses() + '</ol>' : '')) + '</div>';
   function fullRows() { // classement complet, déroulable, à partir du 6e
     if (cur.items.length <= 5) return '';
-    var btn = '<button type="button" class="lbfull-b" data-lbfull aria-expanded="' + LB_FULL + '">' + (LB_FULL ? 'Masquer le classement complet' : 'Voir le classement complet (' + cur.items.length + ' joueurs)') + ' <span class="kchev" aria-hidden="true">›</span></button>';
+    var btn = '<button type="button" class="lbfull-b" data-lbfull aria-expanded="' + LB_FULL + '">' + (LB_FULL ? 'Masquer le classement complet' : 'Voir le classement complet (' + lbCompte(cur, Object.keys(S).length) + ')') + ' <span class="kchev" aria-hidden="true">›</span></button>';
     if (!LB_FULL) return btn;
     return btn + '<ol class="lbr lbfull">' + cur.items.slice(5).map(function (it, i) { return lbLi(it, i + 6); }).join('') + '</ol>' + (nonClasses() ? '<ol class="lbr">' + nonClasses() + '</ol>' : '');
   }
@@ -2647,7 +2713,7 @@ function renderHome() {
         };
         return '<div class="rc-card sel' + k + '">' +
           '<button type="button" class="rc-head' + (gen0 === cur ? ' on' : '') + '" data-lb="' + gen0.id + '" data-go="1">' +
-            '<span class="av sel' + k + '">' + esc(initiales(s.n)) + '</span>' +
+            '<span class="av sel' + k + '">' + avIn(s.n) + '</span>' +
             '<span class="rc-id"><span class="rc-fn2">' + esc(pn[0]) + ' ' + marques(s.n) + '</span><span class="rc-ln2">' + esc(pn[1] || s.n) + '</span></span>' +
             '<span class="rc-gen">' + (rg ? '<b>' + ordinal(rg) + '<small>/' + gen0.items.length + '</small></b><span>Général</span>' : '<b>–</b><span>non classé</span>') + '</span></button>' +
           '<div class="rc-grid">' + LB.slice(1).map(cell).join('') + '</div><div id="kfOutRc' + ci + '" class="rc-out" hidden></div>' +
@@ -2663,9 +2729,9 @@ function renderHome() {
   // La ligue en bref : chiffres sur tous les matchs de la période ; toucher une pastille affiche les matchs concernés
   var ligue = '<div class="panel ligue"><div class="sec-h"><span class="sel-t">La ligue en bref</span><span class="sec-sub">Tous les joueurs · ' + KF.periode + ' · ' + M.length + ' matchs</span></div>' +
     statTiles([
-      { f: 'home:d5', tone: 'n', lab: 'Matchs en 5 sets', val: total5, sub: pct(total5, M.length) + ' des matchs', pct: M.length ? total5 / M.length : 0, vd: [total5, M.length - total5, 'n'] },
-      { f: 'home:r1', tone: 'w', lab: 'Gagnés après 1er set perdu', val: rem, sub: pct(rem, perdu1) + ' des cas', pct: perdu1 ? rem / perdu1 : 0, vd: [rem, perdu1 - rem] },
-      { f: 'home:r02', tone: 'o', lab: 'Gagnés après 0-2', val: rem02, sub: pct(rem02, n02) + ' des matchs à 0-2', pct: n02 ? rem02 / n02 : 0, vd: [rem02, n02 - rem02] }
+      { f: 'home:d5', tone: 'n', lab: 'Matchs en 5 sets', val: total5, sub: pct(total5, M.length) + ' des ' + nfr(M.length) + ' matchs', pct: M.length ? total5 / M.length : 0, vd: [total5, M.length - total5, 'n'], leg: ['en 5 sets', 'en 3 ou 4 sets'] },
+      { f: 'home:r1', tone: 'w', lab: 'Gagnés après 1er set perdu', val: rem, sub: pct(rem, perdu1) + ' des ' + nfr(perdu1) + ' matchs', pct: perdu1 ? rem / perdu1 : 0, vd: [rem, perdu1 - rem], leg: ['remontés', 'non remontés'] },
+      { f: 'home:r02', tone: 'o', lab: 'Gagnés après 0-2', val: rem02, sub: pct(rem02, n02) + ' des ' + nfr(n02) + ' matchs à 0-2', pct: n02 ? rem02 / n02 : 0, vd: [rem02, n02 - rem02], leg: ['remontés', 'non remontés'] }
     ]) + '<div id="kfOut" hidden></div></div>';
   kfSet('home', 'kfOut', '', tagLb({
     d5: { titre: 'Matchs en 5 sets', items: KF.d5, row: rowNeutre, neutre: true },
@@ -2796,6 +2862,11 @@ function granToggle() {
   return '<div class="gran" role="group" aria-label="Regrouper par">' + ['jour', 'semaine'].map(function (x) {
     return '<button type="button" data-gran="' + x + '" aria-pressed="' + (g === x) + '">' + (x === 'jour' ? 'Par jour' : 'Par semaine') + '</button>'; }).join('') + '</div>';
 }
+function lbCompte(cat, tousPeriode) { // v76 : « 323 classés sur 337 · 5 matchs minimum »
+  var n = cat.items.length, tot = cat.tous != null ? cat.tous : tousPeriode;
+  if (!cat.seuil || tot <= n) return n + ' joueur' + (n > 1 ? 's' : '');
+  return n + ' classé' + (n > 1 ? 's' : '') + ' sur ' + tot + ' · ' + cat.seuil;
+}
 function rangTxt(r) { return r ? ordinal(r.rang) + ' sur ' + r.tot : 'non classé (moins de ' + ELO_MIN_CLASSE + ' matchs)'; }
 function evoJoueur(P) {
   var gran = granEffective(), S = serieJoueur(P, gran);
@@ -2850,7 +2921,7 @@ function renderMini(vue, score) { // vue : 'h2h' ou 'joueur'
   if (h) h.innerHTML = SEL.A && SEL.B ? '<button type="button" class="mn a" data-mpick="A">' + esc(lastName(SEL.A)) + '</button>' +
     (score ? '<span class="msc">' + score + '</span>' : '<span class="msc">–</span>') +
     '<button type="button" class="mn b" data-mpick="B">' + esc(lastName(SEL.B)) + '</button><span class="mper">' + perTxt('h2h') + '</span><button type="button" class="mup" data-up aria-label="Revenir en haut">↑</button>' : '';
-  if (p) p.innerHTML = SEL.P ? '<span class="av sm">' + esc(initiales(SEL.P)) + '</span><button type="button" class="mn" data-mpick="P">' + esc(SEL.P) + '</button><span class="mper">' + perTxt('joueur') + '</span><button type="button" class="mup" data-up aria-label="Revenir en haut">↑</button>' : '';
+  if (p) p.innerHTML = SEL.P ? '<span class="av sm">' + avIn(SEL.P) + '</span><button type="button" class="mn" data-mpick="P">' + esc(SEL.P) + '</button><span class="mper">' + perTxt('joueur') + '</span><button type="button" class="mup" data-up aria-label="Revenir en haut">↑</button>' : '';
 }
 (function initMini() {
   if (!('IntersectionObserver' in window)) return;
@@ -2886,6 +2957,7 @@ function renderMiniT() {
 
 /* ---------- Tuiles de statistiques (v47) ----------
    Grille alignée : intitulé, chiffre, contexte, jauge, liseré de couleur selon le sens ; touchable (data-kf). */
+function nfr(x) { return Number(x).toLocaleString('fr-FR'); } // v81 : 5 848
 function vdBar(v, d, mode, lg, ld) { // bâton réussi (vert) / raté (rouge), nombres dedans (lettres V / D optionnelles), même logique que le graphique Victoires et défaites (v70)
   var t = v + d; if (!t) return '';
   return '<span class="vd' + (mode ? ' ' + mode : '') + '" aria-hidden="true">' + (v ? '<i class="g" style="flex:' + v + '">' + v + (lg ? '\u202f' + lg : '') + '</i>' : '') + (d ? '<i class="r" style="flex:' + d + '">' + d + (ld ? '\u202f' + ld : '') + '</i>' : '') + '</span>';
@@ -2898,7 +2970,7 @@ function statTiles(items) {
       '<span class="st-lab">' + t.lab + '</span>' + (t.f ? '<span class="st-chev" aria-hidden="true">›</span>' : '') +
       '<span class="st-val">' + t.val + '</span>' +
       (t.sub ? '<span class="st-sub">' + t.sub + '</span>' : '') +
-      (t.vd ? vdBar(t.vd[0], t.vd[1], t.vd[2]) : p == null ? '' : '<span class="st-meter" aria-hidden="true"><i style="width:' + (p * 100).toFixed(1) + '%"></i></span>') +
+      (t.vd ? vdBar(t.vd[0], t.vd[1], t.vd[2]) + (t.leg ? '<span class="st-leg ' + (t.vd[2] || '') + '"><span><i class="g"></i>' + t.leg[0] + '</span><span><i class="r"></i>' + t.leg[1] + '</span></span>' : '') : p == null ? '' : '<span class="st-meter" aria-hidden="true"><i style="width:' + (p * 100).toFixed(1) + '%"></i></span>') +
       (t.f ? '</button>' : '</div>');
   }).join('') + '</div>';
 }
@@ -2989,7 +3061,7 @@ function heroUne(n, serie) {
   var form = l.slice(0, 10).map(function (m) { var won = pv(m, n).won; return '<span class="chip ' + (won ? 'w' : 'l') + '">' + (won ? 'V' : 'D') + '</span>'; }).join('');
   return '<div class="panel hero-une">' + HERO_ILLU +
     '<div class="hero-top"><span class="hero-badge">' + ICO_LB.fire + 'Joueur du moment</span></div>' +
-    '<div class="hero-main"><span class="hero-av"><span class="av xl g1">' + esc(initiales(n)) + '</span><span class="hero-flame">' + ICO_LB.fire + '</span></span>' +
+    '<div class="hero-main"><span class="hero-av"><span class="av xl g1">' + avIn(n) + '</span><span class="hero-flame">' + ICO_LB.fire + '</span></span>' +
       '<div class="hero-id"><span class="hero-fn">' + esc(pn[0]) + '</span><a href="#joueur" data-p="' + esc(n) + '" class="hero-ln">' + esc(pn[1] || n) + '</a>' +
       '<span class="hero-streak"><b>' + serie + '</b> victoires d\'affilée en cours</span></div></div>' +
     '<div class="hero-dots" aria-label="' + serie + ' victoires de suite">' + pts + '</div>' +
@@ -2998,6 +3070,7 @@ function heroUne(n, serie) {
       '<div><span class="hv">' + (rg ? ordinal(rg.rang) : '–') + '</span><span class="hl">' + (rg ? 'sur ' + rg.tot : 'Non classé') + '</span></div>' +
       '<div><span class="hv">' + w + '–' + (l.length - w) + '</span><span class="hl">Bilan</span></div>' +
       '<div><span class="hv">' + pct(w, l.length) + '</span><span class="hl">Victoires</span></div></div>' +
+    (rg ? '<p class="hero-note">Rang au classement général : ' + rg.tot + ' joueurs classés sur ' + Object.keys(ELOH).length + ' (' + ELO_MIN_CLASSE + ' matchs minimum)</p>' : '') +
     '<div class="hero-form"><span class="hl">10 derniers (récent à gauche)</span><div class="chips">' + form + '</div></div>' +
     '<a href="#joueur" data-p="' + esc(n) + '" class="hero-btn">Voir sa fiche <span aria-hidden="true">›</span></a></div>';
 }
@@ -3022,9 +3095,10 @@ function playerHead(P) {
   var tNow = ALL[0].ts, e = eloA(P, tNow), rg = eloRang(P, tNow), pn = splitName(P), l = IDX[P] || [], st = streakOf(l, P);
   var w = l.filter(function (m) { return pv(m, P).won; }).length;
   return '<div class="panel ph-card">' +
-    '<div class="ph-top"><span class="av selJ">' + esc(initiales(P)) + '</span>' +
+    '<div class="ph-top"><span class="av selJ">' + avIn(P) + '</span>' +
       '<h2 class="ph-id"><span class="ph-fn">' + esc(pn[0]) + ' ' + ['A', 'B', 'P'].filter(function (k) { return SEL[k] === P; }).map(function (k) { k = k === 'P' ? 'J' : k; return '<span class="mk m' + k + '">' + k + '</span>'; }).join('') + '</span><span class="ph-ln">' + esc(pn[1] || P) + '</span></h2>' +
       '<span class="ph-rk">' + (rg ? '<b>' + ordinal(rg.rang) + '<small>/' + rg.tot + '</small></b><span>Général</span>' : '<b>–</b><span>non classé</span>') + '</span></div>' +
+    photoBtns(P) +
     '<div class="hero-stats ph-stats">' +
       '<div><span class="hv">' + Math.round(e.r) + '</span><span class="hl">Cote</span></div>' +
       '<div><span class="hv">' + w + '–' + (l.length - w) + '</span><span class="hl">Bilan total</span></div>' +
@@ -3038,9 +3112,9 @@ var NAV_ABR = { gen: 'Gén.', fin: 'Finales', tit: 'Titres', cinq: '5e set', men
 function vueActive() { return document.querySelector('.view:not([hidden])'); }
 function renderMiniL() {
   var m = $('miniL'); if (!m) return;
-  m.innerHTML = LB_NAV.map(function (l) {
+  m.innerHTML = '<div class="ml-row">' + LB_NAV.map(function (l) {
     return '<button type="button" data-lb="' + l.id + '" class="ml-b' + (l.id === HOME_LB ? ' on' : '') + '" aria-pressed="' + (l.id === HOME_LB) + '">' + ICO_LB[l.ico] + '<span>' + esc(NAV_ABR[l.id] || l.tab) + '</span></button>';
-  }).join('');
+  }).join('') + '</div>' + (function () { var c = LB_NAV.filter(function (l) { return l.id === HOME_LB; })[0]; return c ? '<div class="ml-cur">Classement affiché : <b>' + esc(c.titre) + '</b></div>' : ''; })(); // v84
 }
 function cibleSections() { // blocs de la page : titres de section, titres de classement, cartes de tournoi
   var v = vueActive(); if (!v) return [];
@@ -3093,6 +3167,284 @@ function ouvrirSections() {
   window.addEventListener('hashchange', function () { setTimeout(maj, 50); });
 })();
 
+/* ---------- v77 : bouton « Retour » (étape précédente), dans tous les onglets ----------
+   Mémorise chaque étape : onglet, joueurs A/B/J, période, catégorie de classement, jour des tournois,
+   listes ouvertes et position dans la page. « Retour » rétablit l'étape d'avant. */
+var HIST = [], HIST_MAX = 50, HIST_LAST = null, HIST_RESTORE = false;
+function etatCourant() {
+  var v = (location.hash || '').slice(1); if (VIEWS.indexOf(v) < 0) v = 'accueil';
+  var kf = {}; Object.keys(KFS).forEach(function (k) { if (KFS[k].open) kf[k] = KFS[k].open; });
+  var sc = $('scroller'), d = $('selDay');
+  return { v: v, A: SEL.A, B: SEL.B, P: SEL.P, lb: typeof HOME_LB !== 'undefined' ? HOME_LB : '', full: typeof LB_FULL !== 'undefined' ? LB_FULL : false,
+    nb: JSON.stringify(NB), day: d ? d.value : '', kf: JSON.stringify(kf), y: sc ? sc.scrollTop : 0 };
+}
+function cleEtat(e) { return [e.v, e.A, e.B, e.P, e.lb, e.full, e.nb, e.day, e.kf].join('|'); }
+function majRetour() {
+  var b = $('fabBack'); if (!b) return;
+  var on = HIST.length > 0; b.classList.toggle('on', on); b.setAttribute('aria-hidden', String(!on)); b.tabIndex = on ? 0 : -1;
+}
+function noterEtape() {
+  if (HIST_RESTORE) return;
+  var e = etatCourant();
+  if (!HIST_LAST) { HIST_LAST = e; return; }
+  if (cleEtat(e) === cleEtat(HIST_LAST)) { return; }
+  HIST.push(HIST_LAST); if (HIST.length > HIST_MAX) HIST.shift();
+  HIST_LAST = e; majRetour();
+}
+function retourEtape() {
+  if (!HIST.length) return;
+  var e = HIST.pop(); HIST_RESTORE = true;
+  fermerPicker();
+  SEL.A = e.A; SEL.B = e.B; SEL.P = e.P;
+  if (typeof HOME_LB !== 'undefined') { HOME_LB = e.lb; store('home_lb', HOME_LB); }
+  if (typeof LB_FULL !== 'undefined') LB_FULL = e.full;
+  var nb = JSON.parse(e.nb); Object.keys(nb).forEach(function (k) { NB[k] = nb[k]; }); syncSeg();
+  ['A', 'B', 'P'].forEach(syncInput);
+  var d = $('selDay'); if (d && e.day && d.value !== e.day) d.value = e.day;
+  var cur = (location.hash || '').slice(1) || 'accueil';
+  try { renderAll(); } catch (x) {}
+  var kf = JSON.parse(e.kf);
+  Object.keys(KFS).forEach(function (k) { var o = kf[k] || ''; if (KFS[k].open !== o && (!o || (KFS[k].lists && KFS[k].lists[o]))) { KFS[k].open = o; KFS[k].n = 20; renderKF(k); } });
+  if (cur !== e.v) location.hash = e.v;
+  setTimeout(function () {
+    var sc = $('scroller'); if (sc) sc.scrollTop = e.y;
+    HIST_LAST = etatCourant(); HIST_LAST.y = e.y; HIST_RESTORE = false; majRetour();
+  }, 90);
+}
+(function initRetour() {
+  var b = $('fabBack'); if (!b) return;
+  b.addEventListener('click', function (ev) { ev.stopPropagation(); retourEtape(); });
+  var plus_tard = function () { setTimeout(noterEtape, 60); };
+  document.addEventListener('click', plus_tard, true);
+  document.addEventListener('touchend', plus_tard, true);
+  document.addEventListener('change', plus_tard, true);
+  window.addEventListener('hashchange', function () { noterEtape(); });
+  var sc = $('scroller'), att = false;
+  if (sc) sc.addEventListener('scroll', function () {
+    if (att) return; att = true;
+    requestAnimationFrame(function () { att = false; if (HIST_LAST && !HIST_RESTORE && cleEtat(etatCourant()) === cleEtat(HIST_LAST)) HIST_LAST.y = sc.scrollTop; });
+  }, { passive: true });
+  setTimeout(function () { if (!HIST_LAST) HIST_LAST = etatCourant(); }, 400);
+  majRetour();
+})();
+
+/* ---------- v78 : records de toute la base, un par catégorie de classement (accueil) ---------- */
+var REC_CACHE = { k: '', r: null };
+function jourCourt(date) { return fmtDay.format(dUTC(date)); }
+function calcRecords() {
+  var cle = ALL.length + '|' + (ALL[0] ? ALL[0].ts : 0) + '|' + TOURS.length;
+  if (REC_CACHE.k === cle) return REC_CACHE.r;
+  var R = {}, dernier = ALL[0] ? ALL[0].date : '';
+  // Série la plus longue d'un événement réussi, sur une suite chronologique de booléens [{ok, m}]
+  function serie(id, evts) { // evts : { joueur: [{ok:bool, m:match}] } dans l'ordre chronologique
+    var best = { v: 0, ts: -Infinity }, cur = { v: 0, ts: -Infinity };
+    Object.keys(evts).forEach(function (n) {
+      var run = 0, debut = null, l = evts[n];
+      l.forEach(function (e, i) {
+        if (e.ok) { if (!run) debut = e.m; run++;
+          // égalité : le dernier à avoir atteint la performance l'emporte (v80)
+          if (run > best.v || (run === best.v && e.m.ts > best.ts)) best = { v: run, n: n, du: debut.date, au: e.m.date, ts: e.m.ts, idx: i, len: l.length }; }
+        else run = 0;
+      });
+      var tl = l.length ? l[l.length - 1].m.ts : -Infinity;
+      if (run && (run > cur.v || (run === cur.v && tl > cur.ts))) cur = { v: run, n: n, ts: tl };
+    });
+    best.enCours = !!best.n && best.idx === best.len - 1;
+    R[id] = { rec: best, cur: cur };
+  }
+  var chrono = {}; NAMES.forEach(function (n) { chrono[n] = IDX[n].slice().reverse(); });
+  // Séries de victoires
+  var ev = {}; NAMES.forEach(function (n) { ev[n] = chrono[n].map(function (m) { return { ok: pv(m, n).won, m: m }; }); });
+  serie('ser', ev);
+  // Phases finales gagnées d'affilée
+  ev = {}; NAMES.forEach(function (n) { var l = chrono[n].filter(function (m) { return m.phase === 'Finale' || m.phase === '3e place'; }); if (l.length) ev[n] = l.map(function (m) { return { ok: pv(m, n).won, m: m }; }); });
+  serie('fin', ev);
+  // 5e sets gagnés d'affilée
+  ev = {}; NAMES.forEach(function (n) { var l = chrono[n].filter(function (m) { return m.sets.length === 5; }); if (l.length) ev[n] = l.map(function (m) { return { ok: pv(m, n).won, m: m }; }); });
+  serie('cinq', ev);
+  // Sets en prolongation (12-10 et plus) gagnés d'affilée
+  ev = {}; NAMES.forEach(function (n) { var l = []; chrono[n].forEach(function (m) { pv(m, n).sets.forEach(function (x) { if (Math.max(x[0], x[1]) >= 12) l.push({ ok: x[0] > x[1], m: m }); }); }); if (l.length) ev[n] = l; });
+  serie('men', ev);
+  // Forme : matchs d'affilée avec au moins 8 victoires sur les 10 derniers
+  ev = {}; NAMES.forEach(function (n) { var l = chrono[n], w = 0, out = [];
+    l.forEach(function (m, i) { if (pv(m, n).won) w++; if (i >= 10 && pv(l[i - 10], n).won) w--; if (i >= 9) out.push({ ok: w >= 8, m: m }); });
+    if (out.length) ev[n] = out; });
+  serie('for', ev);
+  // Général : cote la plus haute jamais atteinte (à partir du ELO_MIN_CLASSE-ième match)
+  var g = { v: 0, ts: -Infinity }, gc = { v: 0 }, tNow = ALL[0] ? ALL[0].ts : 0;
+  Object.keys(ELOH).forEach(function (n) {
+    var h = ELOH[n];
+    for (var i = ELO_MIN_CLASSE - 1; i < h.length; i++) if (h[i].r > g.v || (h[i].r === g.v && h[i].ts > g.ts)) g = { v: h[i].r, n: n, ts: h[i].ts, i: i, len: h.length };
+    var e = eloA(n, tNow); if (e.n >= ELO_MIN_CLASSE && e.r > gc.v) gc = { v: e.r, n: n };
+  });
+  if (g.n) { var mg = ALL.filter(function (m) { return m.ts === g.ts && (m.p1 === g.n || m.p2 === g.n); })[0]; g.au = mg ? mg.date : ''; g.enCours = g.i === g.len - 1 && gc.n === g.n; }
+  R.gen = { rec: g, cur: gc };
+  // Titres en une journée, victoires en une journée (jour de Moscou)
+  function parJour(id, liste) { // liste : [{n, date}]
+    var c = {}, t = {}, best = { v: 0, ts: -Infinity }, cur = { v: 0, ts: -Infinity };
+    liste.forEach(function (x) { var k = x.n + '|' + x.date; c[k] = (c[k] || 0) + 1; t[k] = Math.max(t[k] || -Infinity, x.ts); });
+    Object.keys(c).forEach(function (k) { var p = k.split('|'), v = c[k]; // égalité : le plus récent l'emporte (v80)
+      if (v > best.v || (v === best.v && t[k] > best.ts)) best = { v: v, n: p[0], au: p[1], ts: t[k] };
+      if (p[1] === dernier && (v > cur.v || (v === cur.v && t[k] > cur.ts))) cur = { v: v, n: p[0], ts: t[k] }; });
+    best.enCours = best.au === dernier;
+    R[id] = { rec: best, cur: cur };
+  }
+  parJour('tit', TOURS.filter(function (t) { return t.final; }).map(function (t) { var f = t.final; return { n: f.s1 > f.s2 ? f.p1 : f.p2, date: f.date, ts: f.ts }; }));
+  var wins = []; ALL.forEach(function (m) { wins.push({ n: m.s1 > m.s2 ? m.p1 : m.p2, date: m.date, ts: m.ts }); });
+  parJour('pct', wins);
+  // Victoires après avoir été mené 0-2 (total de la base)
+  var r = {}, rt = {}; ALL.forEach(function (m) { var w1 = m.s1 > m.s2, a = m.sets[0], b = m.sets[1];
+    if (a && b && (a[0] > a[1]) === (b[0] > b[1]) && (a[0] > a[1]) !== w1) { var w = w1 ? m.p1 : m.p2; r[w] = (r[w] || 0) + 1; rt[w] = Math.max(rt[w] || -Infinity, m.ts); } });
+  var rb = { v: 0, ts: -Infinity }; Object.keys(r).forEach(function (n) { if (r[n] > rb.v || (r[n] === rb.v && rt[n] > rb.ts)) rb = { v: r[n], n: n, ts: rt[n] }; }); // égalité : le plus récent (v80)
+  R.rem = { rec: rb, cur: null };
+  REC_CACHE = { k: cle, r: R };
+  return R;
+}
+function recBox(id, S, jours) {
+  var R; try { R = calcRecords(); } catch (e) { return ''; }
+  var x = R[id]; if (!x || !x.rec || !x.rec.n) return '';
+  var U = { ser: ['victoire d\'affilée', 'victoires d\'affilée'], fin: ['phase finale gagnée d\'affilée', 'phases finales gagnées d\'affilée'],
+    cinq: ['5e set gagné d\'affilée', '5e sets gagnés d\'affilée'], men: ['set en prolongation gagné d\'affilée', 'sets en prolongation gagnés d\'affilée'],
+    for: ['match d\'affilée en grande forme', 'matchs d\'affilée en grande forme'], gen: ['points de cote', 'points de cote'],
+    tit: ['titre en une journée', 'titres en une journée'], pct: ['victoire en une journée', 'victoires en une journée'], rem: ['victoire après 0-2', 'victoires après 0-2'] }[id];
+  var rec = x.rec, v = id === 'gen' ? Math.round(rec.v) : rec.v, u = U[v > 1 ? 1 : 0];
+  var quand = rec.du && rec.du !== rec.au ? 'du ' + jourCourt(rec.du) + ' au ' + jourCourt(rec.au) : rec.au ? 'le ' + jourCourt(rec.au) : 'toute la base';
+  var lien = function (n) { return '<a href="#joueur" data-p="' + esc(n) + '">' + esc(n) + '</a>'; };
+  var comp = '';
+  function cmp(lib, n, val, ecart, cEstLui) {
+    var tag = cEstLui ? '<i class="ok">c\'est le record</i>' : ecart <= 0 ? '<i class="ok">record égalé</i>' : '<i>à ' + ecart + ' du record</i>';
+    return '<span class="rec-cl">' + lib + '</span><span class="rec-cv">' + lien(n) + ' <b>' + val + '</b> ' + tag + '</span>';
+  }
+  if (id === 'rem') {
+    var lead = null; Object.keys(S).forEach(function (n) { if (S[n].r02 && (!lead || S[n].r02 > S[lead].r02)) lead = n; });
+    if (lead && jours) comp = cmp('Sur la période', lead, S[lead].r02, rec.v - S[lead].r02, false);
+  } else if (x.cur && x.cur.n) {
+    var cv = id === 'gen' ? Math.round(x.cur.v) : x.cur.v;
+    var lib = { ser: 'Meilleure série en cours', fin: 'Meilleure série en cours', cinq: 'Meilleure série en cours', men: 'Meilleure série en cours', for: 'Meilleure série en cours',
+      gen: 'N°1 actuel', tit: 'Meilleur total du ' + jourCourt(ALL[0].date), pct: 'Meilleur total du ' + jourCourt(ALL[0].date) }[id];
+    var ecart = v - cv;
+    comp = cmp(lib, x.cur.n, cv, ecart, rec.enCours && x.cur.n === rec.n);
+  }
+  return '<div class="rec' + (rec.enCours ? ' rec-on' : '') + '">' +
+    '<div class="rec-h">' + ICO_CUP + '<span>Record de la base</span>' + (rec.enCours ? '<em>Record en cours !</em>' : '') + '</div>' +
+    '<div class="rec-v"><b>' + v + '</b> ' + u + '</div>' + (id === 'for' ? '<div class="rec-s">au moins 8 victoires sur les 10 derniers matchs</div>' : '') +
+    '<div class="rec-w"><span class="rec-n">' + lien(rec.n) + '</span><span class="rec-d">' + quand + '</span></div>' +
+    (comp ? '<div class="rec-c">' + comp + '</div>' : '') + '</div>';
+}
+
+/* ---------- v85 : photos des joueurs ajoutées par l'utilisateur, gardées sur l'appareil (IndexedDB) ----------
+   Aucune photo n'est récupérée sur le site de résultats ni envoyée ailleurs. */
+var PHOTOS = {}, PH_DB = null;
+function avIn(n) { return PHOTOS[n] ? '<img class="av-img" src="' + PHOTOS[n] + '" alt="">' : esc(initiales(n)); }
+function phOuvrir() {
+  return new Promise(function (ok, ko) {
+    if (PH_DB) return ok(PH_DB);
+    try {
+      var rq = indexedDB.open('h2h-photos', 1);
+      rq.onupgradeneeded = function () { rq.result.createObjectStore('p'); };
+      rq.onsuccess = function () { PH_DB = rq.result; ok(PH_DB); };
+      rq.onerror = function () { ko(rq.error); };
+    } catch (e) { ko(e); }
+  });
+}
+function phTx(mode, fn) { return phOuvrir().then(function (db) { return new Promise(function (ok, ko) { var t = db.transaction('p', mode); fn(t.objectStore('p')); t.oncomplete = function () { ok(); }; t.onerror = function () { ko(t.error); }; }); }); }
+function phCharger() {
+  return phOuvrir().then(function (db) { return new Promise(function (ok) {
+    var st = db.transaction('p').objectStore('p'), out = {}, c = st.openCursor();
+    c.onsuccess = function () { var x = c.result; if (x) { out[x.key] = x.value; x.continue(); } else ok(out); };
+    c.onerror = function () { ok(out); };
+  }); }).then(function (o) { PHOTOS = o; }, function () {});
+}
+function phEnregistrer(n, url, local) { PHOTOS[n] = url; var p = phTx('readwrite', function (st) { st.put(url, n); }).catch(function () {}); if (!local) phAuto(n, url); return p; }
+function phRetirer(n) { delete PHOTOS[n]; var p = phTx('readwrite', function (st) { st.delete(n); }).catch(function () {}); phAuto(n, ''); return p; }
+/* v86 : sauvegarde automatique après chaque changement (appli installée, script Google 1.5) */
+function phEtat(t) { try { if (t !== undefined) localStorage.setItem('h2h.ping.phetat', t); return localStorage.getItem('h2h.ping.phetat') || ''; } catch (e) { return t || ''; } }
+function phMajPanneau() { var b = document.getElementById('phAuto'); if (b) b.innerHTML = phEtatHtml(); }
+function phEtatHtml() {
+  if (typeof phDistant !== 'function') return '<span class="muted">Sauvegarde automatique : disponible dans l\'appli installée (feuille Google).</span>';
+  var e = phEtat(); return e ? esc(e) : '<span class="muted">Sauvegarde automatique : en attente du premier changement.</span>';
+}
+function phAuto(n, url) {
+  if (typeof phDistant !== 'function') return;
+  phEtat('Sauvegarde automatique : envoi en cours…'); phMajPanneau();
+  phDistant(n, url).then(function (r) {
+    var h = new Date(), hh = String(h.getHours()).padStart(2, '0') + ':' + String(h.getMinutes()).padStart(2, '0');
+    if (r && r.ok) phEtat('Sauvegarde automatique : à jour (' + hh + ') · ' + r.photos + ' photo' + (r.photos > 1 ? 's' : '') + ' dans la feuille Google');
+    else if (r && r.code === 'cle') phEtat('Sauvegarde automatique : clé refusée par le script.');
+    else if (r && r.code === 'vide') phEtat('Sauvegarde automatique indisponible : le script Google doit passer en version 1.5.');
+    else phEtat('Sauvegarde automatique : échec (' + ((r && r.message) || 'inconnu') + '). Nouvel essai au prochain lancement.');
+    phMajPanneau();
+  });
+}
+/* Au lancement : récupère les photos de la feuille absentes de l'appareil, envoie celles qui manquent à la feuille */
+function phSynchro() {
+  if (typeof phLireDistant !== 'function') return;
+  phLireDistant().then(function (r) {
+    if (!r) return;
+    if (!r.ok) { if (r.code === 'action') { phEtat('Sauvegarde automatique indisponible : le script Google doit passer en version 1.5.'); phMajPanneau(); } return; }
+    var dist = r.photos || {}, recues = 0, envoyees = [];
+    Object.keys(dist).forEach(function (n) { if (!PHOTOS[n]) { phEnregistrer(n, dist[n], true); recues++; } });
+    Object.keys(PHOTOS).forEach(function (n) { if (!dist[n]) envoyees.push(n); });
+    envoyees.reduce(function (p, n) { return p.then(function () { return phDistant(n, PHOTOS[n]); }); }, Promise.resolve()).then(function () {
+      if (recues || envoyees.length) { phEtat('Sauvegarde automatique : synchronisée au lancement (' + recues + ' récupérée' + (recues > 1 ? 's' : '') + ', ' + envoyees.length + ' envoyée' + (envoyees.length > 1 ? 's' : '') + ')'); phRafraichir(); }
+      else if (!phEtat() || /indisponible|échec/.test(phEtat())) { phEtat('Sauvegarde automatique : à jour · ' + Object.keys(dist).length + ' photo' + (Object.keys(dist).length > 1 ? 's' : '') + ' dans la feuille Google'); phMajPanneau(); }
+    });
+  });
+}
+function phReduire(file) { // carré 192 px, centré, JPEG
+  return new Promise(function (ok, ko) {
+    var img = new Image(), u = URL.createObjectURL(file);
+    img.onload = function () {
+      var c = document.createElement('canvas'), T = 192, w = img.naturalWidth, h = img.naturalHeight, m = Math.min(w, h);
+      c.width = c.height = T; c.getContext('2d').drawImage(img, (w - m) / 2, (h - m) / 2, m, m, 0, 0, T, T);
+      URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = function () { URL.revokeObjectURL(u); ko(new Error('image illisible')); };
+    img.src = u;
+  });
+}
+function photoBtns(P) {
+  return '<div class="ph-photo">' +
+    '<label class="ph-pb">' + (PHOTOS[P] ? 'Changer la photo' : 'Ajouter une photo') + '<input type="file" accept="image/*" data-phadd="' + esc(P) + '" hidden></label>' +
+    (PHOTOS[P] ? '<button type="button" class="ph-pb ghost" data-phdel="' + esc(P) + '">Retirer</button>' : '') + '</div>';
+}
+function photosPanel() {
+  var n = Object.keys(PHOTOS).length;
+  return '<div class="panel" id="photosPanel">' + secH('Photos des joueurs', n + ' photo' + (n > 1 ? 's' : '') + ' sur cet appareil · ajoutées depuis les fiches joueurs') +
+    '<p class="small muted">Les photos sont gardées sur cet appareil et copiées automatiquement après chaque ajout, changement ou retrait dans ta feuille Google (onglet « photos »), jamais sur GitHub. Si l\'appli les perd, elle les récupère seule au lancement.</p>' +
+    '<p class="small ph-auto" id="phAuto">' + phEtatHtml() + '</p>' +
+    '<div class="row-b"><button type="button" data-phsave' + (n ? '' : ' disabled') + '>Sauvegarder dans un fichier</button>' +
+    '<label class="ph-pb ghost">Restaurer une sauvegarde<input type="file" accept=".json,application/json" data-phrest hidden></label></div><div id="phOut"></div></div>';
+}
+function phRafraichir() { try { renderAll(); } catch (e) {} }
+document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (t.matches && t.matches('[data-phadd]') && t.files && t.files[0]) {
+    var n = t.dataset.phadd;
+    phReduire(t.files[0]).then(function (url) { return phEnregistrer(n, url); }).then(phRafraichir, function (er) { alert('Photo impossible à lire : ' + (er.message || er)); });
+  } else if (t.matches && t.matches('[data-phrest]') && t.files && t.files[0]) {
+    var r = new FileReader();
+    r.onload = function () {
+      var b;
+      try {
+        var o = JSON.parse(r.result), ph = o.photos || o, k = Object.keys(ph).filter(function (x) { return /^data:image\//.test(ph[x]); });
+        Promise.all(k.map(function (x) { return phEnregistrer(x, ph[x]); })).then(function () { phRafraichir(); b = $('phOut'); if (b) b.innerHTML = '<div class="status ok">' + k.length + ' photo' + (k.length > 1 ? 's' : '') + ' restaurée' + (k.length > 1 ? 's' : '') + '.</div>'; });
+      } catch (er) { b = $('phOut'); if (b) b.innerHTML = '<div class="status err">Fichier de sauvegarde illisible.</div>'; }
+    };
+    r.readAsText(t.files[0]);
+  }
+});
+document.addEventListener('click', function (e) {
+  var d = e.target.closest && e.target.closest('[data-phdel]');
+  if (d) { phRetirer(d.dataset.phdel).then(phRafraichir); return; }
+  if (e.target.closest && e.target.closest('[data-phsave]')) {
+    var nom = 'h2h-ping-photos-' + new Date().toISOString().slice(0, 10) + '.json', data = JSON.stringify({ app: 'h2h-ping', version: 1, photos: PHOTOS }), b = $('phOut');
+    if (DL) DL.save({ filename: nom, data: data }).then(function () { if (b) b.innerHTML = '<div class="status ok">Sauvegarde proposée : ' + esc(nom) + '</div>'; }, function () { if (b) b.innerHTML = '<div class="status">Sauvegarde annulée.</div>'; });
+    else if (b) b.innerHTML = '<div class="status err">Téléchargement indisponible dans cette vue.</div>';
+  }
+});
+phCharger().then(function () { if (Object.keys(PHOTOS).length) phRafraichir(); setTimeout(phSynchro, 2500); });
+
 /* ===== Couche de données de l'application indépendante (remplace la base de la page Claude) =====
    Source : feuille Google via le script Apps Script (?action=matchs). Copie locale pour l'ouverture instantanée et le hors-ligne. */
 var REG_KEY = 'h2h.ping.reglages', CACHE_KEY = 'h2h.ping.cache', ROWS = [], DERNIERE_SYNC = 0, SYNC_EN_COURS = false, INFO_SCRIPT = '';
@@ -3117,6 +3469,16 @@ function appelScript(conf, params) {
 function envoyerImport(conf, texte, fuseau, annee) {
   // text/plain : requête « simple », sans pré-vérification CORS (le script lit le JSON dans le corps)
   return fetch(conf.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ cle: conf.cle, texte: texte, fuseau: fuseau || 'auto', annee: annee || undefined }) }).then(function (r) { return r.json(); });
+}
+/* v86 : sauvegarde automatique des photos dans la feuille Google (script 1.5, onglet « photos ») */
+function phDistant(nom, image) {
+  var conf = lireReglages(); if (!conf) return Promise.resolve({ ok: false, code: 'reglages', message: 'connexion à la feuille non réglée' });
+  return fetch(conf.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ cle: conf.cle, action: 'photo', nom: nom, image: image || '' }) })
+    .then(function (r) { return r.json(); }).catch(function (e) { return { ok: false, code: 'reseau', message: 'script injoignable' }; });
+}
+function phLireDistant() {
+  var conf = lireReglages(); if (!conf) return Promise.resolve(null);
+  return appelScript(conf, { action: 'photos' }).catch(function () { return null; });
 }
 function heureCourte() { var d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 async function synchroniser(complet) {
@@ -3143,7 +3505,7 @@ async function synchroniser(complet) {
 /* Téléchargement : feuille de partage de l'iPhone (Enregistrer dans Fichiers), sinon lien de téléchargement */
 function telechargeur() {
   return { save: async function (o) {
-    var type = /\.csv$/i.test(o.filename) ? 'text/csv;charset=utf-8' : /\.xlsx$/i.test(o.filename) ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'application/octet-stream';
+    var type = /\.csv$/i.test(o.filename) ? 'text/csv;charset=utf-8' : /\.xlsx$/i.test(o.filename) ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : /\.json$/i.test(o.filename) ? 'application/json' : 'application/octet-stream';
     var blob = o.data instanceof Blob ? o.data : new Blob([o.data], { type: type });
     try {
       var f = new File([blob], o.filename, { type: type });

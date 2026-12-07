@@ -1001,7 +1001,7 @@ section.view{gap:30px}
   <section class="view" id="v-donnees" hidden>
     <div class="page-h"><h1>Données</h1><p>Connexion, base de matchs et exports</p></div>
     <div id="dataOut"></div>
-    <p class="small muted appver">Version de l'appli indépendante : <b>92</b> du 06/12/2026</p>
+    <p class="small muted appver">Version de l'appli indépendante : <b>94</b> du 06/12/2026</p>
   </section>
 </div>
 </main>
@@ -1599,7 +1599,7 @@ function renderH2H() {
     premier: { titre: '1er set gagné par chacun', ordre: false, items: [{ h: esc(A) + ' (' + p1A.length + ')' }].concat(p1A, [{ h: esc(B) + ' (' + p1B.length + ')' }], p1B), row: rowOu(rowA) },
     cinq: LH.cinq, serres: LH.serres, classement: LH.classement
   }, { victoires: 'pct', cinq: 'cinq', classement: 'fin' }, [A, B]));
-  if (n >= 2 && st.n >= 2) keys.push({ f: 'h2h:serie', t: st.won ? 'a' : 'b', lab: 'Série en cours', val: st.n + '<small> V</small>', sub: 'de suite pour ' + esc(lastName(st.won ? A : B)) });
+  if (n >= 1 && st.n >= 1) keys.push({ f: 'h2h:serie', t: st.won ? 'a' : 'b', lab: 'Série en cours', val: st.n + '<small> V</small>', sub: (st.n > 1 ? 'de suite pour ' : 'au dernier match pour ') + esc(lastName(st.won ? A : B)) }); // v94 : dès 1
   keys.push({ f: 'h2h:dernier', t: lastP.won ? 'a' : 'b', lab: 'Dernier match', val: Math.max(lastP.sf, lastP.sa) + '–' + Math.min(lastP.sf, lastP.sa), sub: 'gagné par ' + esc(lastName(lastP.won ? A : B)), vd: [lastP.sf, lastP.sa, 'ab'] });
   if (n >= 3) keys.push({ f: 'h2h:premier', lab: 'Gagnant du 1er set', val: f1w + '<small>/' + n + '</small>', sub: 'matchs gagnés par celui qui prend le 1er set', pct: f1w / n, vd: [f1w, n - f1w, 'n'] });
   // Qui mène, nommé comme pour « Dernier match » : « Kugurushev 1–0 », ou « égalité 1–1 »
@@ -1670,7 +1670,7 @@ function renderPlayer() {
   $('segInfojoueur').textContent = libelleN(NB.joueur, tousP.length, 'match');
   var depuisTs = list.length ? list[list.length - 1].ts : 0;
   var pk = [], pst = streakOf(tousP, P), l10 = tousP.slice(0, 10).filter(function (m) { return pv(m, P).won; }).length;
-  if (pst.n >= 2) pk.push({ id: 'serie', t: pst.won ? 'w' : 'l', lab: 'Série en cours', val: pst.n + '<small> ' + (pst.won ? 'V' : 'D') + '</small>', sub: (pst.won ? 'victoires' : 'défaites') + ' de suite' });
+  if (pst.n >= 1) pk.push({ id: 'serie', t: pst.won ? 'w' : 'l', lab: 'Série en cours', val: pst.n + '<small> ' + (pst.won ? 'V' : 'D') + '</small>', sub: pst.n > 1 ? (pst.won ? 'victoires' : 'défaites') + ' de suite' : (pst.won ? 'dernier match gagné' : 'dernier match perdu') }); // v93 : dès 1
   if (tousP.length >= 5) pk.push({ id: 'forme', lab: 'Forme', val: l10 + '<small>/' + Math.min(10, tousP.length) + '</small>', sub: 'victoires sur ses ' + Math.min(10, tousP.length) + ' derniers matchs', pct: l10 / Math.min(10, tousP.length), vd: [l10, Math.min(10, tousP.length) - l10] });
   var mineT = TOURS.filter(function (t) { return t.final && t.players.indexOf(P) >= 0 && t.start >= depuisTs; });
   var titles = mineT.filter(function (t) { return t.place[P] === 1; }).length;
@@ -2647,7 +2647,7 @@ function renderHome() {
   $('segInfoaccueil').textContent = jours ? jours + ' derniers jours, jusqu\'au ' + fmtDayY.format(dUTC(ALL[0].date)) : 'Du ' + fmtDayY.format(dUTC(ALL[ALL.length - 1].date)) + ' au ' + fmtDayY.format(dUTC(ALL[0].date));
 
   // Classements
-  var series = NAMES.map(function (n) { return { n: n, s: streakOf(IDX[n], n) }; }).filter(function (x) { return x.s.won && x.s.n >= 2; })
+  var series = NAMES.map(function (n) { return { n: n, s: streakOf(IDX[n], n) }; }).filter(function (x) { return x.s.won && x.s.n >= 1; }) // v93 : séries affichées dès 1 victoire
     .sort(function (x, y) { return y.s.n - x.s.n || x.n.localeCompare(y.n, 'fr'); });
   var titres = Object.keys(S).filter(function (n) { return S[n].tit > 0; }).sort(function (x, y) { return S[y].tit - S[x].tit || (S[x].trn - S[y].trn) || x.localeCompare(y, 'fr'); });
   var maxTit = titres.length ? S[titres[0]].tit : 1, maxSer = series.length ? series[0].s.n : 1;

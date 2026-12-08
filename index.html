@@ -909,6 +909,50 @@ button.hb:active{transform:scale(.99)}
 .hb[aria-expanded="true"]{background:linear-gradient(180deg,rgba(76,155,255,.16),rgba(76,155,255,.05));border-radius:16px;margin:2px -6px;padding-left:10px;padding-right:10px;width:auto}
 .hb[aria-expanded="true"] + .hb{border-top-color:transparent}
 .hb[aria-expanded="true"] .hb-chev{transform:rotate(90deg);background:var(--acc);color:#fff}
+
+/* ===== v99 : harmonisation de tous les onglets sur l'accueil ===== */
+/* 1. Titres de capsules centrés partout (titre, sous-titre, trait d'accent) */
+.panel .sec-h{align-items:center;text-align:center}
+.panel .sec-h .sel-t{text-align:center}
+.panel>.sec-h:first-child .sel-t::before,.panel>h2:first-child::before{margin:0 auto 9px}
+.panel .kf-h .sec-h,.panel .kf-ht{text-align:left;align-items:flex-start}
+/* 2. Anciens titres blancs (h2) au style de l'accueil */
+.panel>h2:first-child{text-align:center;font-size:.84rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--acc);line-height:1.3}
+.tcard .tour-head{flex-direction:column;align-items:center;text-align:center;gap:4px}
+.tcard .tour-head h2{font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--acc);line-height:1.3}
+.tcard .tour-head h2::before{content:"";display:block;width:26px;height:3px;border-radius:2px;background:var(--acc);margin:0 auto 9px}
+.tcard .tour-head h2 .th-d{display:block;margin-top:3px;font-size:.78rem;letter-spacing:.04em;text-transform:none;color:var(--muted);font-weight:600}
+/* 3. Anciennes cases chiffres : tuiles centrées comme sur l'accueil */
+.kpis{gap:10px}
+.kpi,button.kpi.kpib{align-items:center;text-align:center;gap:6px;padding:16px 10px 14px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012))}
+.kpi .n{order:1;font-size:1.75rem;letter-spacing:-.02em}
+.kpi .label{order:2;font-size:.68rem;color:var(--muted)}
+.kpi .vd{order:3;width:100%}
+button.kpi.kpib{padding-top:24px}
+button.kpi.kpib .label .kchev{top:8px;right:8px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:rgba(76,155,255,.14)}
+button.kpi.kpib[aria-expanded="true"]{background:linear-gradient(180deg,rgba(76,155,255,.22),rgba(76,155,255,.08));border-color:rgba(76,155,255,.7)}
+/* Bloc Comparaison du face-à-face : intitulé centré en bleu, chiffres de chaque côté, barre plus épaisse */
+.stat{display:grid;grid-template-columns:minmax(3.2rem,auto) 1fr minmax(3.2rem,auto);grid-template-areas:"lab lab lab" "a bar b";align-items:center;column-gap:12px;row-gap:8px;padding:14px 2px;border-top:1px solid var(--line)}
+.stat .mid{display:contents}
+.stat .label{grid-area:lab;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(90deg,#7FB8FF,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .label .kchev{-webkit-text-fill-color:var(--acc)}
+.stat .bar{grid-area:bar;height:10px;border-radius:99px;overflow:hidden;display:flex;gap:2px;background:none}
+.stat .bar i{height:100%;display:block}
+.stat .bar .ia{border-radius:99px 0 0 99px}.stat .bar .ib{border-radius:0 99px 99px 0}
+.stat .v{font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .v.a{grid-area:a;text-align:left}.stat .v.b{grid-area:b;text-align:right}
+button.stat.statb{width:100%;font:inherit;color:inherit;background:none;border-left:0;border-right:0;border-bottom:0;border-radius:0;cursor:pointer}
+button.stat.statb[aria-expanded="true"]{background:linear-gradient(180deg,rgba(76,155,255,.16),rgba(76,155,255,.05));border-radius:16px;border-top-color:transparent}
+/* 4. Tableaux : lignes en cartes arrondies, plus aérées */
+.panel .tbl-wrap table:not(.recap){border-collapse:separate;border-spacing:0 6px;margin-top:-6px}
+.panel .tbl-wrap table:not(.recap) th{border:0;padding:6px 8px 2px}
+.panel .tbl-wrap table:not(.recap) td{border:0;padding:12px 8px;background:rgba(255,255,255,.04)}
+.panel .tbl-wrap table:not(.recap) td:first-child{border-radius:12px 0 0 12px;padding-left:12px}
+.panel .tbl-wrap table:not(.recap) td:last-child{border-radius:0 12px 12px 0;padding-right:12px}
+.panel .tbl-wrap table:not(.recap) th:first-child{padding-left:12px}.panel .tbl-wrap table:not(.recap) th:last-child{padding-right:12px}
+.panel .tbl-wrap table:not(.recap) tr:active td{background:rgba(76,155,255,.12)}
+.dj tr.dj-mois td{background:rgba(76,155,255,.1)}
+.dj tr.dj-j td{background:rgba(255,255,255,.02)}
 </style>
 
 </head>
@@ -1065,7 +1109,7 @@ button.hb:active{transform:scale(.99)}
   <section class="view" id="v-donnees" hidden>
     <div class="page-h"><h1>Données</h1><p>Connexion, base de matchs et exports</p></div>
     <div id="dataOut"></div>
-    <p class="small muted appver">Version de l'appli indépendante : <b>98</b> du 06/12/2026</p>
+    <p class="small muted appver">Version de l'appli indépendante : <b>99</b> du 06/12/2026</p>
   </section>
 </div>
 </main>
@@ -2106,7 +2150,7 @@ function tourCard(t, hl) {
       vdBar(s.w, s.l, '', 'V', 'D') + '<span class="tl-pl">' + (pl ? '<span class="place p' + pl + '">' + PLACE_TXT[pl] + '</span>' : '') + '</span></li>';
   }).join('');
   var endTs = t.final ? t.final.ts : t.end;
-  return '<div class="panel tcard"><div class="tour-head"><h2>Tournoi de ' + hhmm(t.start) + (t.num ? ' (' + t.num + ')' : '') + ' <span class="th-d">· ' + esc(fmtDay.format(dUTC(t.date))) + '</span></h2><span class="small muted">' +
+  return '<div class="panel tcard"><div class="tour-head"><h2>Tournoi de ' + hhmm(t.start) + (t.num ? ' (' + t.num + ')' : '') + ' <span class="th-d">' + esc(fmtDay.format(dUTC(t.date))) + '</span></h2><span class="small muted">' +
     heureTour(t.start) + ' → ' + heureTour(endTs) + (pref('heures') === 'paris' ? ' Paris · ' : ' MSK · ') + t.players.length + ' joueurs ' + statusOf(t) + '</span></div>' +
     podium(t) +
     '<div class="tl-h"><span></span><span>Poule</span><span>V–D</span><span>Place</span></div><ol class="tl">' + rows + '</ol>' +

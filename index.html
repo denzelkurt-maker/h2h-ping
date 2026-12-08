@@ -953,6 +953,33 @@ button.stat.statb[aria-expanded="true"]{background:linear-gradient(180deg,rgba(7
 .panel .tbl-wrap table:not(.recap) tr:active td{background:rgba(76,155,255,.12)}
 .dj tr.dj-mois td{background:rgba(76,155,255,.1)}
 .dj tr.dj-j td{background:rgba(255,255,255,.02)}
+
+/* v100 : cases de rang (Tes joueurs dans les classements, Ses classements) centrées, icône au-dessus de l'intitulé */
+.rc-cell{align-items:center;text-align:center;padding:10px 6px 10px}
+.rc-cl{flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:.62rem;letter-spacing:.05em;min-height:0;text-align:center}
+.rc-cl svg{width:14px;height:14px}
+.rc-cr,.rc-cv{text-align:center}
+.rc-cm{margin-top:2px}
+
+/* v100 : petits titres internes centrés (graphiques, 10 derniers matchs, matchs de classement) */
+.ch-t{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
+.panel>.label{display:block;text-align:center}
+.panel>.label+.chips{justify-content:center}
+.cls>.label{display:block;text-align:center}
+.kpis~.small.muted{text-align:center}
+
+/* v101 : photo (ou initiales) à côté du nom dans la carte du face-à-face */
+.duel a.dlink{flex-direction:row;align-items:center;gap:9px}
+.duel .hb a.dlink{flex-direction:row-reverse}
+.duel .dnm{display:flex;flex-direction:column;min-width:0}
+.duel .hb .dnm{align-items:flex-end}
+.duel .half{padding-left:12px;padding-right:12px}
+.duel .ln{font-size:1rem;overflow-wrap:normal;word-break:normal}
+.duel .ln.ln-l{font-size:.9rem}.duel .ln.ln-xl{font-size:.8rem}
+.duel a.dlink .ln::after{content:none}
+.duel a.dlink .fn::after{content:"\00a0›";opacity:.8;font-weight:700}
+.duel .vs{top:auto;bottom:22px;transform:translateX(-50%)}
+.duel .av.dav{width:50px;height:50px;margin:0;flex:none;font-size:.9rem;color:#fff;background:rgba(0,0,0,.22);border:2px solid rgba(255,255,255,.8);box-shadow:0 4px 12px rgba(0,0,0,.25)}
 </style>
 
 </head>
@@ -1109,7 +1136,7 @@ button.stat.statb[aria-expanded="true"]{background:linear-gradient(180deg,rgba(7
   <section class="view" id="v-donnees" hidden>
     <div class="page-h"><h1>Données</h1><p>Connexion, base de matchs et exports</p></div>
     <div id="dataOut"></div>
-    <p class="small muted appver">Version de l'appli indépendante : <b>99</b> du 06/12/2026</p>
+    <p class="small muted appver">Version de l'appli indépendante : <b>101</b> du 06/12/2026</p>
   </section>
 </div>
 </main>
@@ -2547,8 +2574,8 @@ function duelCard(A, B, wA, wB) {
   var a = splitName(A), b = splitName(B);
   // Le nom de chaque joueur ouvre sa fiche (onglet Joueur)
   return '<div class="duel">' +
-    '<div class="half ha"><a class="dlink" href="#joueur" data-p="' + esc(A) + '" aria-label="Fiche de ' + esc(A) + '"><span class="fn">' + esc(a[0]) + '</span><span class="ln">' + esc(a[1]) + '</span></a><span class="wins" aria-label="' + wA + ' victoires">' + wA + '</span></div>' +
-    '<div class="half hb"><a class="dlink" href="#joueur" data-p="' + esc(B) + '" aria-label="Fiche de ' + esc(B) + '"><span class="fn">' + esc(b[0]) + '</span><span class="ln">' + esc(b[1]) + '</span></a><span class="wins" aria-label="' + wB + ' victoires">' + wB + '</span></div>' +
+    '<div class="half ha"><a class="dlink" href="#joueur" data-p="' + esc(A) + '" aria-label="Fiche de ' + esc(A) + '"><span class="av dav' + (PHOTOS[A] ? ' ph' : '') + '" aria-hidden="true">' + avIn(A) + '</span><span class="dnm"><span class="fn">' + esc(a[0]) + '</span><span class="ln' + (a[1].length > 11 ? ' ln-xl' : a[1].length > 8 ? ' ln-l' : '') + '">' + esc(a[1]) + '</span></span></a><span class="wins" aria-label="' + wA + ' victoires">' + wA + '</span></div>' +
+    '<div class="half hb"><a class="dlink" href="#joueur" data-p="' + esc(B) + '" aria-label="Fiche de ' + esc(B) + '"><span class="av dav' + (PHOTOS[B] ? ' ph' : '') + '" aria-hidden="true">' + avIn(B) + '</span><span class="dnm"><span class="fn">' + esc(b[0]) + '</span><span class="ln' + (b[1].length > 11 ? ' ln-xl' : b[1].length > 8 ? ' ln-l' : '') + '">' + esc(b[1]) + '</span></span></a><span class="wins" aria-label="' + wB + ' victoires">' + wB + '</span></div>' +
     '<div class="vs" aria-hidden="true">VS</div></div>';
 }
 

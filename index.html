@@ -845,6 +845,70 @@ section.view{gap:30px}
 .pf-list a{color:var(--ink);text-decoration:none;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pf-x{flex:none;min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:.78rem}
 #prefsPanel [data-prefreset]{align-self:flex-start}
+
+/* v95 : capsule « Derniers matchs » repliable */
+.dm-prev{display:flex;flex-direction:column;gap:6px}
+.dm-prev .m,.dm-list .m{margin:0}
+.dm-list{display:flex;flex-direction:column;gap:8px}
+.dm-tog{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dm-tog:active{transform:scale(.985)}
+.dm-tog .dm-chev{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#4C9BFF,#1F5FD6);color:#fff;font-size:.7rem;transition:transform .25s ease}
+.dm.open .dm-tog .dm-chev{transform:rotate(180deg)}
+.dm-badge{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(76,155,255,.14);color:#4C9BFF}
+.dm-more{display:flex;gap:8px}
+.dm-more button{flex:1}
+.dm-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.dm.open .dm-wrap{grid-template-rows:1fr}
+.dm-wrap>div{overflow:hidden;min-height:0}
+.dm.open .dm-prev{display:none}
+
+/* v96 : « Jours en base » compacté (7 derniers jours, reste repliable) */
+.dj .dj-more{display:none}
+.dj.open .dj-more{display:table-row}
+.dj.open .dm-tog .dm-chev{transform:rotate(180deg)}
+.dj .dm-tog{margin-top:10px}
+.dj table{width:100%;table-layout:fixed}
+.dj th,.dj td{white-space:nowrap}
+.dj th:first-child{width:42%}
+.dj th.num{font-size:.68rem;letter-spacing:.03em;padding-left:6px}
+
+/* v97 : lignes de mois */
+.dj.open tr.dj-j{display:none}
+.dj.open tr.dj-j.on{display:table-row}
+.dj tr.dj-mois td{font-weight:700;cursor:pointer;background:rgba(76,155,255,.07)}
+.dj tr.dj-mois td:first-child{border-radius:10px 0 0 10px}
+.dj tr.dj-mois td:last-child{border-radius:0 10px 10px 0}
+.dj tr.dj-mois td:first-child{white-space:normal;line-height:1.2}
+.dj tr.dj-mois small{display:block;margin:2px 0 0 14px;font-size:.7rem;font-weight:600;color:var(--muted)}
+.dj .dj-car{display:inline-block;width:14px;color:#4C9BFF;transition:transform .2s ease}
+.dj tr.dj-mois.on .dj-car{transform:rotate(90deg)}
+.dj tr.dj-j td:first-child{padding-left:20px;color:var(--muted)}
+.dj tr.dj-mois td.num{vertical-align:middle}
+
+/* v98 : chiffres en barres horizontales (remplace le carrousel à anneaux partout) */
+.hbars{display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:20px;padding:4px 14px}
+.hb{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;margin:0;padding:16px 4px 14px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:inherit;text-align:center;-webkit-tap-highlight-color:transparent;min-height:0}
+.hb:first-child{border-top:0}
+button.hb{cursor:pointer}
+button.hb:active{transform:scale(.99)}
+.hb-t{display:block;padding:0 24px;font-size:.86rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;line-height:1.25;background:linear-gradient(90deg,#7FB8FF,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hb-chev{position:absolute;top:15px;right:4px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:rgba(76,155,255,.14);color:var(--acc);font-weight:800;font-size:.85rem;transition:transform .2s}
+.hb-v{font-size:2rem;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hb-v small{font-size:.5em;font-weight:700;color:var(--muted);margin-left:2px}
+.hb.txt .hb-v{font-size:1.45rem;overflow-wrap:anywhere}
+.hb-bar{display:flex;height:12px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;animation:hbgrow .8s cubic-bezier(.2,.8,.2,1) both}
+.hb-bar i{display:block;height:100%;min-width:0}
+.hb-bar.split i+i{margin-left:2px}
+.hb-bar i:first-child{border-radius:99px 0 0 99px}.hb-bar i:last-child{border-radius:0 99px 99px 0}.hb-bar i:only-child{border-radius:99px}
+.hb-bar.solo i:first-child{border-radius:99px}
+@keyframes hbgrow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.hb-bar{animation:none}}
+.hb-s{font-size:.8rem;color:var(--muted);line-height:1.35}.hb-s b{color:var(--ink)}
+.hb-leg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--muted)}
+.hb-leg span{display:inline-flex;align-items:center;gap:6px}.hb-leg i{width:8px;height:8px;border-radius:50%}.hb-leg b{color:var(--ink)}
+.hb[aria-expanded="true"]{background:linear-gradient(180deg,rgba(76,155,255,.16),rgba(76,155,255,.05));border-radius:16px;margin:2px -6px;padding-left:10px;padding-right:10px;width:auto}
+.hb[aria-expanded="true"] + .hb{border-top-color:transparent}
+.hb[aria-expanded="true"] .hb-chev{transform:rotate(90deg);background:var(--acc);color:#fff}
 </style>
 
 </head>
@@ -1001,7 +1065,7 @@ section.view{gap:30px}
   <section class="view" id="v-donnees" hidden>
     <div class="page-h"><h1>Données</h1><p>Connexion, base de matchs et exports</p></div>
     <div id="dataOut"></div>
-    <p class="small muted appver">Version de l'appli indépendante : <b>94</b> du 06/12/2026</p>
+    <p class="small muted appver">Version de l'appli indépendante : <b>98</b> du 06/12/2026</p>
   </section>
 </div>
 </main>
@@ -1731,7 +1795,7 @@ function renderPlayer() {
     '<div class="panel ligue">' + secH('Ses matchs en détail', (NB.joueur && tousP.length > n ? n + ' derniers matchs' : 'tous ses matchs') + ' · touche une tuile') +
     statTiles([
       { f: 'joueur:d5', tone: d5 && d5w * 2 < d5 ? 'l' : 'n', lab: 'En 5 sets', val: d5w + '–' + (d5 - d5w), sub: d5 ? pct(d5w, d5) + ' gagnés' : 'aucun match en 5 sets', pct: d5 ? d5w / d5 : null, vd: [d5w, d5 - d5w] },
-      { f: 'joueur:r1', tone: 'w', lab: 'Après 1er set perdu', val: KFP.r1.length + '<small>/' + perdu1 + '</small>', sub: perdu1 ? 'matchs gagnés sur ' + perdu1 + ' après un 1er set perdu (' + pct(KFP.r1.length, perdu1) + ')' : 'jamais mené', pct: perdu1 ? KFP.r1.length / perdu1 : null, vd: [KFP.r1.length, perdu1 - KFP.r1.length] },
+      { f: 'joueur:r1', tone: 'w', lab: 'Après 1er set perdu', val: KFP.r1.length + '<small>/' + perdu1 + '</small>', sub: perdu1 ? 'gagnés sur ' + perdu1 + ' après un 1er set perdu' : 'jamais mené', pct: perdu1 ? KFP.r1.length / perdu1 : null, vd: [KFP.r1.length, perdu1 - KFP.r1.length] },
       { f: 'joueur:r02', tone: 'w', lab: 'Gagnés après 0-2', val: KFP.r02.length + '<small>/' + n02P + '</small>', sub: n02P ? 'mené 0-2 : ' + n02P + ' fois' : 'jamais mené 0-2', pct: n02P ? KFP.r02.length / n02P : null, vd: [KFP.r02.length, n02P - KFP.r02.length] },
       { f: 'joueur:p20', tone: 'l', lab: 'Perdus après 2-0', val: KFP.p20.length + '<small>/' + n20P + '</small>', sub: n20P ? 'a mené 2-0 : ' + n20P + ' fois' : 'n\'a jamais mené 2-0', pct: n20P ? KFP.p20.length / n20P : null, vd: [n20P - KFP.p20.length, KFP.p20.length] },
       { f: 'joueur:t', tone: pnP && pwP * 2 < pnP ? 'l' : 'w', lab: 'Sets en prolongation', val: pwP + '<small>/' + pnP + '</small>', sub: pnP ? pct(pwP, pnP) + ' gagnés à partir de 12-10' : 'aucun set à 12-10 ou plus', pct: pnP ? pwP / pnP : null, vd: [pwP, pnP - pwP] }
@@ -1867,13 +1931,7 @@ function renderData() {
       '<button type="button" data-exp="csv">CSV complet</button>' +
       Object.keys(annees()).sort().reverse().map(function (y) { return '<button type="button" data-exp="csv" data-annee="' + y + '">CSV ' + y + ' (' + annees()[y] + ')</button>'; }).join('') +
     '</div><div class="small muted">Le CSV complet sert au transfert vers Google Sheets. Toutes les heures sont en heure de Moscou.</div><div id="csvOut"></div></div>' +
-    '<div class="panel">' + secH('Jours en base') + '<div class="tbl-wrap"><table><thead><tr><th>Jour</th><th class="num">Matchs</th><th class="num">Finales</th><th class="num">Joueurs</th></tr></thead><tbody>' +
-    days.map(function (d) {
-      var l = DAYS[d], pl = {};
-      l.forEach(function (m) { pl[m.p1] = 1; pl[m.p2] = 1; });
-      return '<tr><td>' + esc(fmtDayY.format(dUTC(d))) + '</td><td class="num">' + l.length + '</td><td class="num">' +
-        l.filter(function (m) { return m.phase === 'Finale'; }).length + '</td><td class="num">' + Object.keys(pl).length + '</td></tr>';
-    }).join('') + '</tbody></table></div></div>';
+    joursPanel(days);
   html += prefsPanel();
   html += photosPanel();
   out.innerHTML = html;
@@ -2828,9 +2886,9 @@ function renderHome() {
   // La ligue en bref : chiffres sur tous les matchs de la période ; toucher une pastille affiche les matchs concernés
   var ligue = '<div class="panel ligue"><div class="sec-h"><span class="sel-t">La ligue en bref</span><span class="sec-sub">Tous les joueurs · ' + KF.periode + ' · ' + M.length + ' matchs</span></div>' +
     statTiles([
-      { f: 'home:d5', tone: 'n', lab: 'Matchs en 5 sets', val: total5, sub: pct(total5, M.length) + ' des ' + nfr(M.length) + ' matchs', pct: M.length ? total5 / M.length : 0, vd: [total5, M.length - total5, 'n'], leg: ['en 5 sets', 'en 3 ou 4 sets'] },
-      { f: 'home:r1', tone: 'w', lab: 'Gagnés après 1er set perdu', val: rem, sub: pct(rem, perdu1) + ' des ' + nfr(perdu1) + ' matchs', pct: perdu1 ? rem / perdu1 : 0, vd: [rem, perdu1 - rem], leg: ['remontés', 'non remontés'] },
-      { f: 'home:r02', tone: 'o', lab: 'Gagnés après 0-2', val: rem02, sub: pct(rem02, n02) + ' des ' + nfr(n02) + ' matchs à 0-2', pct: n02 ? rem02 / n02 : 0, vd: [rem02, n02 - rem02], leg: ['remontés', 'non remontés'] }
+      { f: 'home:d5', tone: 'n', lab: 'Matchs en 5 sets', val: total5, sub: pct(total5, M.length) + ' des ' + nfr(M.length) + ' matchs', pct: M.length ? total5 / M.length : 0, vd: [total5, M.length - total5, 'n'], leg: ['en 5 sets', 'en 3 ou 4 sets'], c: ['#A78BFA', '#6D4FD8'], bas: '<b>' + nfr(total5) + '</b> sur ' + nfr(M.length) + ' matchs' },
+      { f: 'home:r1', tone: 'w', lab: 'Gagnés après 1er set perdu', val: rem, sub: pct(rem, perdu1) + ' des ' + nfr(perdu1) + ' matchs', pct: perdu1 ? rem / perdu1 : 0, vd: [rem, perdu1 - rem], leg: ['remontés', 'non remontés'], c: ['#3DDC97', '#16A06A'], bas: '<b>' + nfr(rem) + '</b> remontés sur ' + nfr(perdu1) + ' matchs' },
+      { f: 'home:r02', tone: 'o', lab: 'Gagnés après 0-2', val: rem02, sub: pct(rem02, n02) + ' des ' + nfr(n02) + ' matchs à 0-2', pct: n02 ? rem02 / n02 : 0, vd: [rem02, n02 - rem02], leg: ['remontés', 'non remontés'], c: ['#FF8A5B', '#D9502A'], bas: '<b>' + nfr(rem02) + '</b> remontés sur ' + nfr(n02) + ' matchs à 0-2' }
     ]) + '<div id="kfOut" hidden></div></div>';
   kfSet('home', 'kfOut', '', tagLb({
     d5: { titre: 'Matchs en 5 sets', items: KF.d5, row: rowNeutre, neutre: true },
@@ -2840,7 +2898,7 @@ function renderHome() {
   setTimeout(function () { renderKF('home'); SELS.forEach(function (x, i) { if (KFS['rc' + i]) renderKF('rc' + i); }); renderMiniL(); }, 0);
   out.innerHTML = '<div class="kstrip"><div><b>' + M.length + '</b><span>Matchs</span></div><div><b>' + Object.keys(S).length + '</b><span>Joueurs</span></div>' +
     '<div><b>' + T.length + '</b><span>Tournois</span></div><div><b>' + Object.keys(j1).length + '</b><span>Jours</span></div></div>' +
-    spot + actusLigue() + ligue + board + recap +
+    spot + actusLigue() + derniersMatchs() + ligue + board + recap +
     '<div class="period">Dernier match enregistré : ' + whenHtml(ALL[0]) + (Object.keys(j1).length < 30 ? '. Peu de jours en base : les classements vont encore bouger.' : '') + '</div>';
 }
 
@@ -3770,6 +3828,119 @@ document.addEventListener('click', function (e) {
     if (cible && cible !== 'accueil' && VIEWS.indexOf(cible) >= 0) { history.replaceState(null, '', '#' + cible); route(); }
   } catch (e) {}
 })();
+
+/* ---------- v95 : capsule « Derniers matchs de la ligue » (repliable, état mémorisé) ---------- */
+var DM_N = 20;
+function dmListe() {
+  var n = Math.min(DM_N, ALL.length);
+  return '<div class="dm-list">' + ALL.slice(0, n).map(rowNeutre).join('') + '</div>' +
+    (n < ALL.length ? '<button type="button" class="kf-more" data-dm="plus">Afficher 20 de plus (' + (ALL.length - n) + ' restants)</button>' : '');
+}
+function derniersMatchs() {
+  if (!ALL.length) return '';
+  var open = recall('home_dm') === '1';
+  return '<div class="panel dm' + (open ? ' open' : '') + '" id="dmPanel">' +
+    secH('Derniers matchs', 'Les rencontres les plus récentes de la ligue') +
+    '<div class="dm-prev">' + rowNeutre(ALL[0]) + '</div>' +
+    '<button type="button" class="dm-tog" data-dm="tog" aria-expanded="' + open + '"><span class="dm-lab">' + (open ? 'Replier la liste' : 'Voir les derniers matchs') + '</span>' +
+      '<span class="dm-badge">' + Math.min(DM_N, ALL.length) + '</span><span class="dm-chev" aria-hidden="true">▼</span></button>' +
+    '<div class="dm-wrap"><div id="dmBody">' + (open ? dmListe() : '') + '</div></div></div>';
+}
+addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-dm]'); if (!b) return;
+  var P = document.getElementById('dmPanel'), body = document.getElementById('dmBody'); if (!P || !body) return;
+  if (b.getAttribute('data-dm') === 'plus') {
+    DM_N += 20; body.innerHTML = dmListe();
+    P.querySelector('.dm-badge').textContent = Math.min(DM_N, ALL.length);
+    return;
+  }
+  var open = !P.classList.contains('open');
+  if (open) body.innerHTML = dmListe(); else DM_N = 20;
+  P.classList.toggle('open', open);
+  store('home_dm', open ? '1' : '0');
+  b.setAttribute('aria-expanded', open);
+  b.querySelector('.dm-lab').textContent = open ? 'Replier la liste' : 'Voir les derniers matchs';
+  P.querySelector('.dm-badge').textContent = Math.min(DM_N, ALL.length);
+  if (!open) { body.innerHTML = ''; var r = P.getBoundingClientRect(); if (r.top < 0) P.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+});
+
+/* ---------- v97 : capsule « Jours en base » compacte, jours anciens regroupés par mois ---------- */
+var DJ_VUS = 7, DJ_MOIS = {}, fmtMoisY = new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+function djStats(l) {
+  var pl = {}, f = 0;
+  l.forEach(function (m) { pl[m.p1] = 1; pl[m.p2] = 1; if (m.phase === 'Finale') f++; });
+  return { n: l.length, f: f, j: Object.keys(pl).length };
+}
+function djCells(st) { return '<td class="num">' + nfr(st.n) + '</td><td class="num">' + nfr(st.f) + '</td><td class="num">' + st.j + '</td>'; }
+function joursPanel(days) {
+  var open = recall('data_jours') === '1', recents = days.slice(0, DJ_VUS), anciens = days.slice(DJ_VUS);
+  var html = recents.map(function (d) { return '<tr><td>' + esc(fmtDayY.format(dUTC(d))) + '</td>' + djCells(djStats(DAYS[d])) + '</tr>'; }).join('');
+  var mois = [], parM = {};
+  anciens.forEach(function (d) { var k = d.slice(0, 7); if (!parM[k]) { parM[k] = []; mois.push(k); } parM[k].push(d); });
+  html += mois.map(function (k) {
+    var tous = []; parM[k].forEach(function (d) { tous = tous.concat(DAYS[d]); });
+    var on = !!DJ_MOIS[k], nom = fmtMoisY.format(dUTC(k + '-01')).replace(/\s*\d{4}$/, '');
+    return '<tr class="dj-more dj-mois' + (on ? ' on' : '') + '" data-djm="' + k + '" role="button" tabindex="0" aria-expanded="' + on + '"><td><span class="dj-car" aria-hidden="true">▸</span>' +
+        esc(nom.charAt(0).toUpperCase() + nom.slice(1)) + '<small>' + k.slice(0, 4) + ' · ' + parM[k].length + (parM[k].length > 1 ? ' jours' : ' jour') + '</small></td>' + djCells(djStats(tous)) + '</tr>' +
+      parM[k].map(function (d) {
+        return '<tr class="dj-more dj-j' + (on ? ' on' : '') + '" data-m="' + k + '"><td>' + esc(fmtDayY.format(dUTC(d))) + '</td>' + djCells(djStats(DAYS[d])) + '</tr>';
+      }).join('');
+  }).join('');
+  return '<div class="panel dj' + (open ? ' open' : '') + '" id="djPanel">' +
+    secH('Jours en base', days.length + ' jours · ' + (anciens.length ? 'les ' + DJ_VUS + ' plus récents, les autres par mois' : 'tous affichés')) +
+    '<div class="tbl-wrap"><table><thead><tr><th>Jour</th><th class="num">Matchs</th><th class="num">Finales</th><th class="num">Joueurs</th></tr></thead><tbody>' + html + '</tbody></table></div>' +
+    (anciens.length ? '<button type="button" class="dm-tog" data-dj="tog" aria-expanded="' + open + '"><span class="dm-lab">' + (open ? 'Replier les mois' : 'Voir les jours plus anciens') + '</span>' +
+      '<span class="dm-badge">' + mois.length + ' mois</span><span class="dm-chev" aria-hidden="true">▼</span></button>' : '') + '</div>';
+}
+function djMois(tr) {
+  var k = tr.getAttribute('data-djm'), on = !tr.classList.contains('on'); DJ_MOIS[k] = on;
+  tr.classList.toggle('on', on); tr.setAttribute('aria-expanded', on);
+  document.querySelectorAll('#djPanel tr.dj-j[data-m="' + k + '"]').forEach(function (r) { r.classList.toggle('on', on); });
+}
+addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('#djPanel tr.dj-mois'); if (t) { djMois(t); return; }
+  var b = e.target.closest && e.target.closest('[data-dj]'); if (!b) return;
+  var P = document.getElementById('djPanel'); if (!P) return;
+  var open = !P.classList.contains('open');
+  P.classList.toggle('open', open); store('data_jours', open ? '1' : '0');
+  b.setAttribute('aria-expanded', open);
+  b.querySelector('.dm-lab').textContent = open ? 'Replier les mois' : 'Voir les jours plus anciens';
+  if (!open && P.getBoundingClientRect().top < 0) P.scrollIntoView({ block: 'start', behavior: 'smooth' });
+});
+addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  var t = e.target.closest && e.target.closest('#djPanel tr.dj-mois'); if (t) { e.preventDefault(); djMois(t); }
+});
+
+/* ---------- v98 : chiffres en barres horizontales (modèle A), partout où le carrousel servait ---------- */
+statTiles = function (items) {
+  var G = 'rgba(255,255,255,.08)';
+  var rows = items.map(function (t) {
+    var mode = t.vd ? (t.vd[2] || '') : 'n', tot = t.vd ? t.vd[0] + t.vd[1] : 0;
+    var p = t.pct != null ? Math.max(0, Math.min(1, t.pct)) : (tot ? t.vd[0] / tot : null);
+    var big, bar = '', bas = '';
+    if (mode === 'ab' && t.vd) { // face-à-face : score A–B, barre partagée bleu / orange
+      big = t.val;
+      if (tot) bar = '<span class="hb-bar split">' + (t.vd[0] ? '<i style="flex:' + t.vd[0] + ';background:linear-gradient(90deg,#5AA2FF,#3D86FF)"></i>' : '') + (t.vd[1] ? '<i style="flex:' + t.vd[1] + ';background:linear-gradient(90deg,#FFB067,#FF9F43)"></i>' : '') + '</span>' +
+        '<span class="hb-leg"><span><i style="background:#3D86FF"></i><b>' + t.vd[0] + '</b> ' + esc(lastName(SEL.A || '')) + '</span><span><i style="background:#FF9F43"></i><b>' + t.vd[1] + '</b> ' + esc(lastName(SEL.B || '')) + '</span></span>';
+      bas = t.sub || '';
+    } else if (p != null) {
+      big = Math.round(p * 100) + '<small>%</small>';
+      if (t.c || mode === 'n') { // une couleur pleine sur fond gris
+        var c = t.c || ['#5AA2FF', '#1F6FEB'];
+        bar = '<span class="hb-bar solo"><i style="width:' + (p * 100).toFixed(1) + '%;flex:none;background:linear-gradient(90deg,' + c[0] + ',' + c[1] + ')"></i></span>';
+      } else if (tot) { // réussi (vert) / raté (rouge)
+        bar = '<span class="hb-bar split">' + (t.vd[0] ? '<i style="flex:' + t.vd[0] + ';background:linear-gradient(90deg,#3DDC97,#1F9E8A)"></i>' : '') + (t.vd[1] ? '<i style="flex:' + t.vd[1] + ';background:rgba(217,80,63,.75)"></i>' : '') + '</span>';
+      } else bar = '<span class="hb-bar"></span>';
+      var v = String(t.val);
+      bas = t.bas || ((v.indexOf('%') < 0 ? '<b>' + v + '</b>' + (t.sub ? ' · ' : '') : '') + (t.sub || ''));
+    } else { big = t.val; bas = t.sub || ''; }
+    var ouvre = t.f ? '<button type="button" class="hb' + (t.txt ? ' txt' : '') + '" data-kf="' + t.f + '" aria-expanded="false">' : '<div class="hb' + (t.txt ? ' txt' : '') + '">';
+    return ouvre + '<span class="hb-t">' + t.lab + '</span>' + (t.f ? '<span class="hb-chev" aria-hidden="true">›</span>' : '') +
+      '<span class="hb-v">' + big + '</span>' + bar + (bas ? '<span class="hb-s">' + bas + '</span>' : '') + (t.f ? '</button>' : '</div>');
+  }).join('');
+  return '<div class="hbars">' + rows + '</div>';
+};
 </script>
 </body>
 </html>

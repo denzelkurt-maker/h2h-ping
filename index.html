@@ -1136,7 +1136,7 @@ button.stat.statb[aria-expanded="true"]{background:linear-gradient(180deg,rgba(7
   <section class="view" id="v-donnees" hidden>
     <div class="page-h"><h1>Données</h1><p>Connexion, base de matchs et exports</p></div>
     <div id="dataOut"></div>
-    <p class="small muted appver">Version de l'appli indépendante : <b>101</b> du 06/12/2026</p>
+    <p class="small muted appver">Version de l'appli indépendante : <b>102</b> du 06/12/2026</p>
   </section>
 </div>
 </main>
@@ -1812,11 +1812,12 @@ function renderPlayer() {
   if (mineT.length) pk.push({ id: 'titres', t: titles ? 'w' : '', lab: 'Titres', val: titles + '<small>/' + mineT.length + '</small>', sub: 'titre' + (titles > 1 ? 's' : '') + ' sur ' + mineT.length + ' tournoi' + (mineT.length > 1 ? 's' : '') + ' joué' + (mineT.length > 1 ? 's' : ''), pct: titles / mineT.length, vd: [titles, mineT.length - titles] });
   if (d5) pk.push({ id: 'cinq', t: d5w * 2 === d5 ? '' : d5w * 2 > d5 ? 'w' : 'l', lab: 'Au 5e set', val: d5w + '–' + (d5 - d5w), sub: pct(d5w, d5) + ' gagnés', pct: d5w / d5, vd: [d5w, d5 - d5w] });
   var bete = null, proie = null;
-  Object.keys(opp).forEach(function (o) { var r = opp[o]; if (r.n < 3) return; var q = r.w / r.n;
-    if (!bete || q < bete.q || (q === bete.q && r.n > bete.n)) bete = { o: o, q: q, n: r.n, w: r.w };
-    if (!proie || q > proie.q || (q === proie.q && r.n > proie.n)) proie = { o: o, q: q, n: r.n, w: r.w }; });
-  if (bete && bete.q < 0.5) pk.push({ id: 'bete', t: 'l', lab: 'Bête noire', val: esc(lastName(bete.o)), txt: true, sub: 'bilan ' + bete.w + '–' + (bete.n - bete.w) });
-  if (proie && proie.q > 0.5 && (!bete || proie.o !== bete.o)) pk.push({ id: 'proie', t: 'w', lab: 'Client favori', val: esc(lastName(proie.o)), txt: true, sub: 'bilan ' + proie.w + '–' + (proie.n - proie.w) });
+  // v102 : écart victoires moins défaites, au moins 2 matchs contre l'adversaire ; égalité : le plus de matchs
+  Object.keys(opp).forEach(function (o) { var r = opp[o]; if (r.n < 2) return; var e = 2 * r.w - r.n;
+    if (e < 0 && (!bete || e < bete.e || (e === bete.e && r.n > bete.n))) bete = { o: o, e: e, n: r.n, w: r.w };
+    if (e > 0 && (!proie || e > proie.e || (e === proie.e && r.n > proie.n))) proie = { o: o, e: e, n: r.n, w: r.w }; });
+  if (bete) pk.push({ id: 'bete', t: 'l', lab: 'Bête noire', val: esc(lastName(bete.o)), txt: true, sub: 'bilan ' + bete.w + '–' + (bete.n - bete.w) + ' · 2 matchs minimum' });
+  if (proie) pk.push({ id: 'proie', t: 'w', lab: 'Client favori', val: esc(lastName(proie.o)), txt: true, sub: 'bilan ' + proie.w + '–' + (proie.n - proie.w) + ' · 2 matchs minimum' });
   var form = tousP.slice(0, 10).map(function (m) { var won = pv(m, P).won; return '<span class="chip ' + (won ? 'w' : 'l') + '" title="' + (won ? 'Victoire' : 'Défaite') + '">' + (won ? 'V' : 'D') + '</span>'; }).join('');
   var rows = Object.keys(opp).sort(function (a, b) { return opp[b].n - opp[a].n || a.localeCompare(b, 'fr'); }).map(function (o) {
     var r = opp[o];

@@ -980,6 +980,16 @@ button.stat.statb[aria-expanded="true"]{background:linear-gradient(180deg,rgba(7
 .duel a.dlink .fn::after{content:"\00a0›";opacity:.8;font-weight:700}
 .duel .vs{top:auto;bottom:22px;transform:translateX(-50%)}
 .duel .av.dav{width:50px;height:50px;margin:0;flex:none;font-size:.9rem;color:#fff;background:rgba(0,0,0,.22);border:2px solid rgba(255,255,255,.8);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+
+/* v103 : photos plus grandes (format rond conservé) */
+.av{width:52px;height:52px;font-size:1.05rem}
+.lbr .av{width:44px;height:44px;font-size:.9rem}
+.rc-head .av{width:52px;height:52px;font-size:1.05rem}
+.ph-top .av{width:84px;height:84px;font-size:1.6rem;border-width:3px;box-shadow:0 0 0 2px var(--acc),0 8px 20px rgba(0,0,0,.35)}
+.duel .av.dav{width:64px;height:64px;font-size:1.15rem;border-width:3px}
+.pod3 .c1 .av{width:72px;height:72px;font-size:1.35rem}
+.hero-av .av.xl{width:92px;height:92px;font-size:1.7rem}
+.av.sm{width:30px;height:30px;font-size:.72rem}
 </style>
 
 </head>
@@ -1136,7 +1146,7 @@ button.stat.statb[aria-expanded="true"]{background:linear-gradient(180deg,rgba(7
   <section class="view" id="v-donnees" hidden>
     <div class="page-h"><h1>Données</h1><p>Connexion, base de matchs et exports</p></div>
     <div id="dataOut"></div>
-    <p class="small muted appver">Version de l'appli indépendante : <b>102</b> du 06/12/2026</p>
+    <p class="small muted appver">Version de l'appli indépendante : <b>103</b> du 06/12/2026</p>
   </section>
 </div>
 </main>
@@ -2575,8 +2585,8 @@ function duelCard(A, B, wA, wB) {
   var a = splitName(A), b = splitName(B);
   // Le nom de chaque joueur ouvre sa fiche (onglet Joueur)
   return '<div class="duel">' +
-    '<div class="half ha"><a class="dlink" href="#joueur" data-p="' + esc(A) + '" aria-label="Fiche de ' + esc(A) + '"><span class="av dav' + (PHOTOS[A] ? ' ph' : '') + '" aria-hidden="true">' + avIn(A) + '</span><span class="dnm"><span class="fn">' + esc(a[0]) + '</span><span class="ln' + (a[1].length > 11 ? ' ln-xl' : a[1].length > 8 ? ' ln-l' : '') + '">' + esc(a[1]) + '</span></span></a><span class="wins" aria-label="' + wA + ' victoires">' + wA + '</span></div>' +
-    '<div class="half hb"><a class="dlink" href="#joueur" data-p="' + esc(B) + '" aria-label="Fiche de ' + esc(B) + '"><span class="av dav' + (PHOTOS[B] ? ' ph' : '') + '" aria-hidden="true">' + avIn(B) + '</span><span class="dnm"><span class="fn">' + esc(b[0]) + '</span><span class="ln' + (b[1].length > 11 ? ' ln-xl' : b[1].length > 8 ? ' ln-l' : '') + '">' + esc(b[1]) + '</span></span></a><span class="wins" aria-label="' + wB + ' victoires">' + wB + '</span></div>' +
+    '<div class="half ha"><a class="dlink" href="#joueur" data-p="' + esc(A) + '" aria-label="Fiche de ' + esc(A) + '"><span class="av dav' + (PHOTOS[A] ? ' ph' : '') + '" aria-hidden="true">' + avIn(A) + '</span><span class="dnm"><span class="fn">' + esc(a[0]) + '</span><span class="ln' + (a[1].length > 9 ? ' ln-xl' : a[1].length > 7 ? ' ln-l' : '') + '">' + esc(a[1]) + '</span></span></a><span class="wins" aria-label="' + wA + ' victoires">' + wA + '</span></div>' +
+    '<div class="half hb"><a class="dlink" href="#joueur" data-p="' + esc(B) + '" aria-label="Fiche de ' + esc(B) + '"><span class="av dav' + (PHOTOS[B] ? ' ph' : '') + '" aria-hidden="true">' + avIn(B) + '</span><span class="dnm"><span class="fn">' + esc(b[0]) + '</span><span class="ln' + (b[1].length > 9 ? ' ln-xl' : b[1].length > 7 ? ' ln-l' : '') + '">' + esc(b[1]) + '</span></span></a><span class="wins" aria-label="' + wB + ' victoires">' + wB + '</span></div>' +
     '<div class="vs" aria-hidden="true">VS</div></div>';
 }
 
@@ -3646,16 +3656,59 @@ function phSynchro() {
     });
   });
 }
-function phReduire(file) { // carré 192 px, centré, JPEG
+function phReduire(file) { // v103 : bords noirs retirés, carré 288 px, JPEG
   return new Promise(function (ok, ko) {
     var img = new Image(), u = URL.createObjectURL(file);
-    img.onload = function () {
-      var c = document.createElement('canvas'), T = 192, w = img.naturalWidth, h = img.naturalHeight, m = Math.min(w, h);
-      c.width = c.height = T; c.getContext('2d').drawImage(img, (w - m) / 2, (h - m) / 2, m, m, 0, 0, T, T);
-      URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', 0.82));
-    };
+    img.onload = function () { URL.revokeObjectURL(u); try { ok(phCadrer(img, 288).url); } catch (e) { ko(e); } };
     img.onerror = function () { URL.revokeObjectURL(u); ko(new Error('image illisible')); };
     img.src = u;
+  });
+}
+function phBords(img) { // zone utile de l'image : bandes noires (captures d'écran, photo ronde sur fond noir) exclues
+  var W = img.naturalWidth, H = img.naturalHeight, k = Math.min(1, 240 / Math.max(W, H)), w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k));
+  var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+  var d = x.getImageData(0, 0, w, h).data;
+  function noir(i) { return Math.max(d[i], d[i + 1], d[i + 2]) <= 24; }
+  function ligneNoire(y, x0, x1) { var n = 0; for (var i = x0; i < x1; i++) if (noir((y * w + i) * 4)) n++; return n >= (x1 - x0) * 0.94; }
+  function colNoire(xx, y0, y1) { var n = 0; for (var j = y0; j < y1; j++) if (noir((j * w + xx) * 4)) n++; return n >= (y1 - y0) * 0.94; }
+  var t = 0, b = h, l = 0, r = w;
+  while (t < h * 0.45 && ligneNoire(t, 0, w)) t++;
+  while (b > h * 0.55 && ligneNoire(b - 1, 0, w)) b--;
+  while (l < w * 0.45 && colNoire(l, t, b)) l++;
+  while (r > w * 0.55 && colNoire(r - 1, t, b)) r--;
+  var rogne = t > h * 0.015 || l > w * 0.015 || h - b > h * 0.015 || w - r > w * 0.015;
+  if ((r - l) < w * 0.2 || (b - t) < h * 0.2) { rogne = false; t = 0; b = h; l = 0; r = w; }
+  var bx = l / k, by = t / k, bw = (r - l) / k, bh = (b - t) / k;
+  if (rogne) { var m = Math.min(bw, bh) * 0.025; bx += m; by += m; bw -= 2 * m; bh -= 2 * m; } // retire le liseré sombre résiduel
+  return { x: bx, y: by, w: bw, h: bh, rogne: rogne };
+}
+function phCadrer(img, T) { // carré centré dans la zone utile ; portrait : cadrage vers le haut (visage)
+  var z = phBords(img), m = Math.min(z.w, z.h);
+  var sx = z.x + (z.w - m) / 2, sy = z.y + (z.h - m) * (z.h > z.w * 1.1 ? 0.18 : 0.5);
+  var c = document.createElement('canvas'); c.width = c.height = T;
+  var x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, sx, sy, m, m, 0, 0, T, T);
+  var q = 0.82, url = c.toDataURL('image/jpeg', q);
+  while (url.length > 47000 && q > 0.5) { q -= 0.08; url = c.toDataURL('image/jpeg', q); } // limite de la feuille Google
+  return { url: url, rogne: z.rogne };
+}
+/* v103 : nettoyage unique des photos déjà enregistrées (bords noirs), puis sauvegarde automatique */
+function phNettoyer() {
+  var fait = {}; try { fait = JSON.parse(localStorage.getItem('h2h.ping.phnet1') || '{}'); } catch (e) {}
+  var noms = Object.keys(PHOTOS).filter(function (n) { return fait[n] !== PHOTOS[n].length; }), change = 0;
+  return noms.reduce(function (p, n) {
+    return p.then(function () { return new Promise(function (ok) {
+      var img = new Image(), src = PHOTOS[n];
+      img.onload = function () {
+        var r = null; try { r = phCadrer(img, Math.min(288, Math.max(192, img.naturalWidth))); } catch (e) {}
+        if (r && r.rogne) { change++; fait[n] = r.url.length; phEnregistrer(n, r.url).then(ok, ok); } else { fait[n] = src.length; ok(); }
+      };
+      img.onerror = function () { fait[n] = src.length; ok(); };
+      img.src = src;
+    }); });
+  }, Promise.resolve()).then(function () {
+    try { localStorage.setItem('h2h.ping.phnet1', JSON.stringify(fait)); } catch (e) {}
+    if (change) phRafraichir();
+    return change;
   });
 }
 function photoBtns(P) {
@@ -3699,7 +3752,7 @@ document.addEventListener('click', function (e) {
     else if (b) b.innerHTML = '<div class="status err">Téléchargement indisponible dans cette vue.</div>';
   }
 });
-phCharger().then(function () { if (Object.keys(PHOTOS).length) phRafraichir(); setTimeout(phSynchro, 2500); });
+phCharger().then(function () { if (Object.keys(PHOTOS).length) phRafraichir(); return phNettoyer(); }).then(function () { setTimeout(function () { phSynchro(); setTimeout(phNettoyer, 12000); }, 2500); });
 
 /* ===== Couche de données de l'application indépendante (remplace la base de la page Claude) =====
    Source : feuille Google via le script Apps Script (?action=matchs). Copie locale pour l'ouverture instantanée et le hors-ligne. */

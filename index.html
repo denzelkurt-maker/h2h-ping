@@ -1057,6 +1057,32 @@ a.dd-r.w .dd-sc{color:#3DDC97}a.dd-r.l .dd-sc{color:#FF6B6B}
 .m.is-perf+.m,.m.is-cperf+.m{border-top-color:transparent}
 .m.is-perf,.m.is-cperf{padding-top:10px!important}
 a.dd-r.is-perf{background:rgba(61,220,151,.2)}a.dd-r.is-cperf{background:rgba(255,93,93,.2)}
+
+/* v111 : carte du duel · rang actuel + tableau comparatif (bilan, forme, derniers duels) */
+.duel .drk{align-self:flex-start;margin-top:4px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.25);font-size:.72rem;font-weight:800;color:#fff;white-space:nowrap}
+.duel .hb .drk{align-self:flex-end}
+.duel .ha .dnm{align-items:flex-start}
+.duel .drk.nc{opacity:.75;font-weight:700}
+.duel:has(+ .dtb){margin-bottom:0!important}
+.duel+.dtb{margin-top:-18px!important}
+.dtb{margin-top:10px;margin-bottom:24px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+.dtr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:11px 12px;border-top:1px solid var(--line)}
+.dtr:first-child{border-top:0}
+.dtl{text-align:center;font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);line-height:1.25}
+.dtl small{display:block;font-size:.85em;letter-spacing:.02em;text-transform:none;color:var(--muted);font-weight:600;margin-top:1px}
+.dta{text-align:left;font-weight:800;font-variant-numeric:tabular-nums}.dtb-b{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.dta small,.dtb-b small{display:block;font-size:.72rem;color:var(--muted);font-weight:600}
+.dpills{display:flex;gap:3px}.dtb-b .dpills{justify-content:flex-end}
+.dpill{width:19px;height:19px;border-radius:6px;display:grid;place-items:center;font-size:.62rem;font-weight:800;background:#3DDC97;color:#06281A}
+.dpill.d{background:#FF5D5D;color:#2A0606}
+.dtr.duels{grid-template-columns:1fr}
+.dduels{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:7px}
+.dduel{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.6rem;font-weight:800;color:#fff}
+.dduel.a{background:linear-gradient(135deg,#5AA2FF,#3D86FF)}.dduel.b{background:linear-gradient(135deg,#FFB067,#F08A3C)}
+
+/* v112 : date des colonnes jamais coupée (passe à la ligne si besoin) */
+.dd-dt{flex-wrap:wrap;white-space:normal;overflow:visible;text-overflow:clip;row-gap:3px}
+.dd-dt>*{flex:none;white-space:nowrap}
 </style>
 
 </head>
@@ -1213,7 +1239,7 @@ a.dd-r.is-perf{background:rgba(61,220,151,.2)}a.dd-r.is-cperf{background:rgba(25
   <section class="view" id="v-donnees" hidden>
     <div class="page-h"><h1>Données</h1><p>Connexion, base de matchs et exports</p></div>
     <div id="dataOut"></div>
-    <p class="small muted appver">Version de l'appli indépendante : <b>109</b> du 06/12/2026</p>
+    <p class="small muted appver">Version de l'appli indépendante : <b>113</b> du 06/12/2026</p>
   </section>
 </div>
 </main>
@@ -1685,9 +1711,9 @@ function matchRow(m, me, showOpp, neutral) {
   var p = pv(m, me);
   var sets = p.sets.map(function (s) { return '<span class="st ' + (s[0] > s[1] ? 'g' : 'r') + '">' + s[0] + '-' + s[1] + '</span>'; }).join('');
   var who = showOpp ? '<span class="rk-me">' + rkM(me, m) + '</span>vs ' + esc(p.opp) + rkM(p.opp, m) : (p.won ? esc(me) + rkM(me, m) + ' <span class="muted">bat</span> ' + esc(p.opp) + rkM(p.opp, m) : esc(p.opp) + rkM(p.opp, m) + ' <span class="muted">bat</span> ' + esc(me) + rkM(me, m));
-  return '<div class="m' + (neutral ? '' : p.won ? ' won' : ' lost') + perfCls(m, neutral ? null : me) + '"><div class="when">' + whenHtml(m) + '</div><div class="who">' + who + '</div>' +
+  return '<div class="m' + (neutral ? '' : p.won ? ' won' : ' lost') + perfCls(m, (neutral || !showOpp) ? null : me) + '"><div class="when">' + whenHtml(m) + '</div><div class="who">' + who + '</div>' +
     '<div class="res ' + (p.won ? 'w' : 'l') + '">' + p.sf + '–' + p.sa + '</div>' +
-    '<div class="sets">' + phaseTag(m.phase) + perfTag(m, neutral ? null : me) + '<span class="sts">' + sets + '</span>' + tourLink(m) + '</div><div class="tour-slot" hidden></div></div>';
+    '<div class="sets">' + phaseTag(m.phase) + perfTag(m, (neutral || !showOpp) ? null : me) + '<span class="sts">' + sets + '</span>' + tourLink(m) + '</div><div class="tour-slot" hidden></div></div>';
 }
 /* Points clés : courte ligne de faits marquants */
 function keysRow(items) {
@@ -1775,8 +1801,8 @@ function renderH2H() {
   var oa = overall(A, NB.h2h), ob = overall(B, NB.h2h);
   if (!list.length) {
     out.innerHTML = '<div class="panel empty"><b>Aucune confrontation en base</b> entre ces deux joueurs.' +
-      '<span class="empty-l"><a href="#joueur" class="empty-p" data-p="' + esc(A) + '">' + esc(A) + ' ›</a> : ' + oa.w + ' V sur ' + oa.n + '</span>' +
-      '<span class="empty-l"><a href="#joueur" class="empty-p" data-p="' + esc(B) + '">' + esc(B) + ' ›</a> : ' + ob.w + ' V sur ' + ob.n + '</span></div>' + dmDeux(A, B);
+      '<span class="empty-l"><a href="#joueur" class="empty-p" data-p="' + esc(A) + '">' + esc(A) + ' ›</a> : ' + oa.w + ' V – ' + (oa.n - oa.w) + ' D</span>' +
+      '<span class="empty-l"><a href="#joueur" class="empty-p" data-p="' + esc(B) + '">' + esc(B) + ' ›</a> : ' + ob.w + ' V – ' + (ob.n - ob.w) + ' D</span></div>' + dmDeux(A, B);
     return;
   }
   var s = { wA: 0, wB: 0, sA: 0, sB: 0, pA: 0, pB: 0, d5A: 0, d5B: 0, tA: 0, tB: 0, f1A: 0, f1B: 0, ns: 0, finA: 0, finB: 0 };
@@ -1812,11 +1838,11 @@ function renderH2H() {
     cinq: LH.cinq, serres: LH.serres, classement: LH.classement
   }, { victoires: 'pct', cinq: 'cinq', classement: 'fin' }, [A, B]));
   if (n >= 1 && st.n >= 1) keys.push({ f: 'h2h:serie', t: st.won ? 'a' : 'b', lab: 'Série en cours', val: st.n + '<small> V</small>', sub: (st.n > 1 ? 'de suite pour ' : 'au dernier match pour ') + esc(lastName(st.won ? A : B)) }); // v94 : dès 1
-  keys.push({ f: 'h2h:dernier', t: lastP.won ? 'a' : 'b', lab: 'Dernier match', val: Math.max(lastP.sf, lastP.sa) + '–' + Math.min(lastP.sf, lastP.sa), sub: 'gagné par ' + esc(lastName(lastP.won ? A : B)), vd: [lastP.sf, lastP.sa, 'ab'] });
+  keys.push({ f: 'h2h:dernier', t: lastP.won ? 'a' : 'b', lab: 'Dernier match', val: lastP.sf + '–' + lastP.sa, sub: 'gagné par ' + esc(lastName(lastP.won ? A : B)), vd: [lastP.sf, lastP.sa, 'ab'] });
   if (n >= 3) keys.push({ f: 'h2h:premier', lab: 'Gagnant du 1er set', val: f1w + '<small>/' + n + '</small>', sub: 'matchs gagnés par celui qui prend le 1er set', pct: f1w / n, vd: [f1w, n - f1w, 'n'] });
   // Qui mène, nommé comme pour « Dernier match » : « Kugurushev 1–0 », ou « égalité 1–1 »
   var mene = function (x, y) { return x === y ? 'égalité ' + x + '–' + y : esc(lastName(x > y ? A : B)) + ' ' + Math.max(x, y) + '–' + Math.min(x, y); };
-  var meneT = function (f, t, lab, x, y) { return { f: f, t: t, lab: lab, val: Math.max(x, y) + '–' + Math.min(x, y), sub: x === y ? 'égalité' : esc(lastName(x > y ? A : B)) + ' mène', vd: [x, y, 'ab'] }; };
+  var meneT = function (f, t, lab, x, y) { return { f: f, t: t, lab: lab, val: x + '–' + y, sub: x === y ? 'égalité' : esc(lastName(x > y ? A : B)) + ' mène', vd: [x, y, 'ab'] }; };
   if (s.d5A + s.d5B) keys.push(meneT('h2h:cinq', s.d5A === s.d5B ? '' : s.d5A > s.d5B ? 'a' : 'b', 'Au 5e set', s.d5A, s.d5B));
   if (s.tA + s.tB >= 3) keys.push(meneT('h2h:serres', s.tA === s.tB ? '' : s.tA > s.tB ? 'a' : 'b', 'Sets serrés', s.tA, s.tB));
   if (s.finA + s.finB) keys.push(meneT('h2h:classement', s.finA === s.finB ? '' : s.finA > s.finB ? 'a' : 'b', 'Matchs de classement', s.finA, s.finB));
@@ -1825,7 +1851,7 @@ function renderH2H() {
   var rowsH = list.map(function (m) { return matchRow(m, A, false); });
   var renc = '<div class="panel">' + secH('Rencontres', 'point de vue de ' + esc(A) + ' · la plus récente en premier') + '<div class="matches tinted">' + rowsH.slice(0, 3).join('') +
     (rowsH.length > 3 ? '<details class="rencs"><summary>Voir les ' + (rowsH.length - 3) + ' autre' + (rowsH.length > 4 ? 's' : '') + ' rencontre' + (rowsH.length > 4 ? 's' : '') + ' <span class="kchev" aria-hidden="true">›</span></summary><div class="matches tinted">' + rowsH.slice(3).join('') + '</div></details>' : '') + '</div></div>';
-  var html = '<div class="duel-h">' + secH('Bilan des confrontations', list.length + ' confrontation' + (list.length > 1 ? 's' : '') + ' prise' + (list.length > 1 ? 's' : '') + ' en compte · victoires de chacun') + '</div>' + duelCard(A, B, s.wA, s.wB) + renc + '<div class="panel">' + secH('Points clés', 'touche une tuile pour voir les matchs') + keysRow(keys) + '<div id="kfOutH" hidden></div>' +
+  var html = '<div class="duel-h">' + secH('Bilan des confrontations', list.length + ' confrontation' + (list.length > 1 ? 's' : '') + ' prise' + (list.length > 1 ? 's' : '') + ' en compte · victoires de chacun') + '</div>' + duelCard(A, B, s.wA, s.wB) + duelTab(A, B, list) + renc + '<div class="panel">' + secH('Points clés', 'touche une tuile pour voir les matchs') + keysRow(keys) + '<div id="kfOutH" hidden></div>' +
     '<div class="period">' + (NB.h2h && tous.length > n ? n + ' dernières confrontations sur ' + tous.length : n + ' confrontation' + (n > 1 ? 's' : '') + ' au total') + ' · dernière le ' + esc(fmtDayY.format(dUTC(list[0].date))) + '</div>';
   if (n < 5) html += '<div class="note">Échantillon faible : ' + n + ' match' + (n > 1 ? 's' : '') + '. Un bilan sur si peu de rencontres dit peu de chose de la suivante.</div>';
   html += '</div>' + dmDeux(A, B) + '<div class="panel">' +
@@ -2652,8 +2678,8 @@ function duelCard(A, B, wA, wB) {
   var a = splitName(A), b = splitName(B);
   // Le nom de chaque joueur ouvre sa fiche (onglet Joueur)
   return '<div class="duel">' +
-    '<div class="half ha"><a class="dlink" href="#joueur" data-p="' + esc(A) + '" aria-label="Fiche de ' + esc(A) + '"><span class="av dav' + (PHOTOS[A] ? ' ph' : '') + '" aria-hidden="true">' + avIn(A) + '</span><span class="dnm"><span class="fn">' + esc(a[0]) + '</span><span class="ln' + (a[1].length > 9 ? ' ln-xl' : a[1].length > 7 ? ' ln-l' : '') + '">' + esc(a[1]) + '</span></span></a><span class="wins" aria-label="' + wA + ' victoires">' + wA + '</span></div>' +
-    '<div class="half hb"><a class="dlink" href="#joueur" data-p="' + esc(B) + '" aria-label="Fiche de ' + esc(B) + '"><span class="av dav' + (PHOTOS[B] ? ' ph' : '') + '" aria-hidden="true">' + avIn(B) + '</span><span class="dnm"><span class="fn">' + esc(b[0]) + '</span><span class="ln' + (b[1].length > 9 ? ' ln-xl' : b[1].length > 7 ? ' ln-l' : '') + '">' + esc(b[1]) + '</span></span></a><span class="wins" aria-label="' + wB + ' victoires">' + wB + '</span></div>' +
+    '<div class="half ha"><a class="dlink" href="#joueur" data-p="' + esc(A) + '" aria-label="Fiche de ' + esc(A) + '"><span class="av dav' + (PHOTOS[A] ? ' ph' : '') + '" aria-hidden="true">' + avIn(A) + '</span><span class="dnm"><span class="fn">' + esc(a[0]) + '</span><span class="ln' + (a[1].length > 9 ? ' ln-xl' : a[1].length > 7 ? ' ln-l' : '') + '">' + esc(a[1]) + '</span>' + rkNow(A) + '</span></a><span class="wins" aria-label="' + wA + ' victoires">' + wA + '</span></div>' +
+    '<div class="half hb"><a class="dlink" href="#joueur" data-p="' + esc(B) + '" aria-label="Fiche de ' + esc(B) + '"><span class="av dav' + (PHOTOS[B] ? ' ph' : '') + '" aria-hidden="true">' + avIn(B) + '</span><span class="dnm"><span class="fn">' + esc(b[0]) + '</span><span class="ln' + (b[1].length > 9 ? ' ln-xl' : b[1].length > 7 ? ' ln-l' : '') + '">' + esc(b[1]) + '</span>' + rkNow(B) + '</span></a><span class="wins" aria-label="' + wB + ' victoires">' + wB + '</span></div>' +
     '<div class="vs" aria-hidden="true">VS</div></div>';
 }
 
@@ -4159,7 +4185,7 @@ function ddLigne(m, me) {
   var p = pv(m, me), ph = m.phase === 'Finale' ? '<span class="dd-ph fin" title="Finale">' + ICO_CUP + '</span>' : m.phase === '3e place' ? '<span class="dd-ph br" title="Match pour la 3e place">' + ICO_MEDAL + '</span>' : '';
   return '<a class="dd-r ' + (p.won ? 'w' : 'l') + perfCls(m, me) + '" href="#joueur" data-p="' + esc(p.opp) + '" aria-label="' + (p.won ? 'Victoire' : 'Défaite') + ' ' + p.sf + '–' + p.sa + ' contre ' + esc(p.opp) + '">' +
     '<span class="dd-sc">' + p.sf + '–' + p.sa + rkM(me, m) + '</span><span class="dd-tx"><span class="dd-op">' + esc(lastName(p.opp)) + '</span>' +
-    '<span class="dd-dt">' + rkM(p.opp, m) + ph + esc(fmtDay.format(dUTC(m.date)).replace(/^\S+\s+/, '')) + '</span></span>' +
+    '<span class="dd-dt">' + rkM(p.opp, m) + ph + '<span class="dd-d">' + esc(fmtDay.format(dUTC(m.date)).replace(/^\S+\s+/, '')) + '</span></span></span>' +
     (p.sets.length ? '<span class="dd-sets">' + p.sets.map(function (x) { return '<i class="' + (x[0] > x[1] ? 'g' : 'r') + '">' + x[0] + '-' + x[1] + '</i>'; }).join('') + '</span>' : '') + '</a>';
 }
 function ddCol(n, cote, nb) {
@@ -4230,6 +4256,24 @@ function perfTag(m, me) {
   if (me && pf.l === me) return '<span class="tag cperf" title="Défaite contre un joueur coté ' + pf.g + ' points de moins">↓ Contre-perf</span>';
   if (me && pf.w !== me) return '';
   return '<span class="tag perf" title="Victoire contre un joueur coté ' + pf.g + ' points de plus">' + ICO_BOLT + 'Perf</span>';
+}
+
+/* ---------- v111 : carte du duel · rang actuel et tableau comparatif ---------- */
+function rkNow(n) {
+  var r = eloRang(n, 9e15);
+  return r ? '<span class="drk" title="Rang actuel au classement général (sur ' + r.tot + ' classés)">' + ordinal(r.rang) + '</span>' : '<span class="drk nc" title="Non classé : moins de ' + ELO_MIN_CLASSE + ' matchs">NC</span>';
+}
+function duelTab(A, B, list) {
+  var oa = overall(A, NB.h2h), ob = overall(B, NB.h2h);
+  var bil = function (o) { return '<b>' + o.w + '</b> V · <b>' + (o.n - o.w) + '</b> D<small>' + (o.n ? Math.round(o.w / o.n * 100) + ' % de victoires' : 'aucun match') + '</small>'; };
+  var forme = function (n) { return '<div class="dpills">' + (IDX[n] || []).slice(0, 5).map(function (m) { var w = pv(m, n).won; return '<span class="dpill' + (w ? '' : ' d') + '">' + (w ? 'V' : 'D') + '</span>'; }).join('') + '</div>'; };
+  var ini = function (n) { var t = splitName(n); return esc(((t[0] || '')[0] || '') + ((t[1] || '')[0] || '')); };
+  var duels = list.slice(0, 10).map(function (m) { var wa = pv(m, A).won; return '<span class="dduel ' + (wa ? 'a' : 'b') + '" title="' + esc(fmtDay.format(dUTC(m.date))) + ' · ' + esc(wa ? A : B) + ' gagne">' + ini(wa ? A : B) + '</span>'; }).join('');
+  return '<div class="dtb">' +
+    '<div class="dtr"><div class="dta">' + bil(oa) + '</div><div class="dtl">Bilan<small>' + (NB.h2h ? NB.h2h + ' derniers matchs' : 'tous les matchs') + '</small></div><div class="dtb-b">' + bil(ob) + '</div></div>' +
+    '<div class="dtr"><div class="dta">' + forme(A) + '</div><div class="dtl">Forme<small>5 derniers matchs</small></div><div class="dtb-b">' + forme(B) + '</div></div>' +
+    '<div class="dtr duels"><div class="dtl">Derniers duels<small>' + Math.min(10, list.length) + ' plus récents · récent à gauche</small></div><div class="dduels">' + duels + '</div></div>' +
+  '</div>';
 }
 </script>
 </body>

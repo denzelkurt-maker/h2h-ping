@@ -1083,6 +1083,53 @@ a.dd-r.is-perf{background:rgba(61,220,151,.2)}a.dd-r.is-cperf{background:rgba(25
 /* v112 : date des colonnes jamais coupée (passe à la ligne si besoin) */
 .dd-dt{flex-wrap:wrap;white-space:normal;overflow:visible;text-overflow:clip;row-gap:3px}
 .dd-dt>*{flex:none;white-space:nowrap}
+
+/* v114 : podium en médailles (choix A) : ruban bleu-blanc-bleu, anneau de métal biseauté, plaque gravée */
+.pod3 .medal{--s:76px;position:relative;width:var(--s);padding-top:calc(var(--s)*.4);margin-bottom:8px}
+.pod3 .medal.m1{--s:96px}
+.pod3 .m-rib{position:absolute;top:0;left:50%;transform:translateX(-50%);width:calc(var(--s)*.5);height:calc(var(--s)*.52);display:flex;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.pod3 .m-rib i{flex:1;background:linear-gradient(180deg,#3D86FF,#1B4FB0)}
+.pod3 .m-rib i:nth-child(2){background:linear-gradient(180deg,#F4F6FA,#C9D1DC)}
+.pod3 .m-ring{position:relative;display:block;width:var(--s);height:var(--s);border-radius:50%;padding:calc(var(--s)*.075);box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.35)}
+.pod3 .m1 .m-ring{background:conic-gradient(from 210deg,#7A5A12,#F9E39A,#C9962E,#FFF6C8,#A57A1E,#E8C25A,#7A5A12)}
+.pod3 .m2 .m-ring{background:conic-gradient(from 210deg,#6E7781,#F5F7FA,#A3ACB6,#FFFFFF,#848D97,#D6DBE1,#6E7781)}
+.pod3 .m3 .m-ring{background:conic-gradient(from 210deg,#6A3B1C,#F1C08E,#A9663A,#FFD9B0,#8A4E28,#D89A63,#6A3B1C)}
+.pod3 .medal .av{width:100%!important;height:100%!important;margin:0!important;border:0!important;font-size:calc(var(--s)*.26)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.45),0 0 0 2px rgba(0,0,0,.25)!important}
+.pod3 .m1 .av{background:linear-gradient(145deg,#FFF6C8,#F9E39A 25%,#C9962E 55%,#7A5A12 80%,#A57A1E)!important;color:#4A3508!important}
+.pod3 .m2 .av{background:linear-gradient(145deg,#FFFFFF,#F5F7FA 25%,#A3ACB6 55%,#6E7781 80%,#848D97)!important;color:#2F363E!important}
+.pod3 .m3 .av{background:linear-gradient(145deg,#FFD9B0,#F1C08E 25%,#A9663A 55%,#6A3B1C 80%,#8A4E28)!important;color:#3F210C!important}
+.pod3 .m-plate{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);min-width:26px;height:22px;padding:0 7px;border-radius:7px;display:grid;place-items:center;font-weight:900;font-size:.8rem;box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.pod3 .m1 .m-plate{background:linear-gradient(145deg,#FFF6C8,#F9E39A 25%,#C9962E 60%,#A57A1E);color:#4A3508}
+.pod3 .m2 .m-plate{background:linear-gradient(145deg,#FFFFFF,#F5F7FA 25%,#A3ACB6 60%,#848D97);color:#2F363E}
+.pod3 .m3 .m-plate{background:linear-gradient(145deg,#FFD9B0,#F1C08E 25%,#A9663A 60%,#8A4E28);color:#3F210C}
+
+/* v115 : finition métal (or, argent, bronze) et médailles sans ruban dans l'onglet Tournois */
+:root{--mt-or:linear-gradient(145deg,#FFF6C8,#F9E39A 25%,#C9962E 60%,#A57A1E);--mt-ar:linear-gradient(145deg,#FFFFFF,#F5F7FA 25%,#A3ACB6 60%,#848D97);--mt-br:linear-gradient(145deg,#FFD9B0,#F1C08E 25%,#A9663A 60%,#8A4E28);--mt-hi:inset 0 1px 0 rgba(255,255,255,.6),0 2px 5px rgba(0,0,0,.35)}
+.mt1{background:var(--mt-or)!important;color:#4A3508!important}
+.mt2{background:var(--mt-ar)!important;color:#2F363E!important}
+.mt3{background:var(--mt-br)!important;color:#3F210C!important}
+/* marches de podium (accueil et tournois) */
+.pod3 .bar1,.podium .s1{background:var(--mt-or)!important;box-shadow:var(--mt-hi)}
+.pod3 .bar2,.podium .s2{background:var(--mt-ar)!important;box-shadow:var(--mt-hi)}
+.pod3 .bar3,.podium .s3:not(.off){background:var(--mt-br)!important;box-shadow:var(--mt-hi)}
+.pod3 .bar1 b,.podium .s1{color:#4A3508}.pod3 .bar2 b,.podium .s2{color:#2F363E}.pod3 .bar3 b,.podium .s3:not(.off){color:#3F210C}
+/* ronds de rang 1-2-3 (classements de l'accueil, poules des tournois) et pastilles de place */
+.lb li:nth-child(1) .rk,.tl-rk.r1,.place.p1{background:var(--mt-or)!important;color:#4A3508!important;box-shadow:var(--mt-hi)}
+.lb li:nth-child(2) .rk,.tl-rk.r2,.place.p2{background:var(--mt-ar)!important;color:#2F363E!important;box-shadow:var(--mt-hi)}
+.lb li:nth-child(3) .rk,.tl-rk.r3,.place.p3{background:var(--mt-br)!important;color:#3F210C!important;box-shadow:var(--mt-hi)}
+/* étiquettes Finale / 3e place et icônes des colonnes */
+.tag.fin,.dd-ph.fin{background:var(--mt-or)!important;color:#4A3508!important;box-shadow:var(--mt-hi)}
+.tag.br,.dd-ph.br{background:var(--mt-br)!important;color:#3F210C!important;box-shadow:var(--mt-hi)}
+/* médailles sans ruban du podium de chaque tournoi */
+.podium .crown{display:none}
+.tmed{--s:48px;position:relative;width:var(--s);margin-bottom:6px}
+.podium .c1 .tmed{--s:62px}
+.tmed .m-ring{display:block;width:var(--s);height:var(--s);border-radius:50%;padding:calc(var(--s)*.08);box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.35)}
+.tmed.g1 .m-ring{background:conic-gradient(from 210deg,#7A5A12,#F9E39A,#C9962E,#FFF6C8,#A57A1E,#E8C25A,#7A5A12)}
+.tmed.g2 .m-ring{background:conic-gradient(from 210deg,#6E7781,#F5F7FA,#A3ACB6,#FFFFFF,#848D97,#D6DBE1,#6E7781)}
+.tmed.g3 .m-ring{background:conic-gradient(from 210deg,#6A3B1C,#F1C08E,#A9663A,#FFD9B0,#8A4E28,#D89A63,#6A3B1C)}
+.tmed .av{width:100%!important;height:100%!important;margin:0!important;border:0!important;font-size:calc(var(--s)*.27)!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.45)!important}
+.tmed .m-plate{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);min-width:20px;height:18px;padding:0 5px;border-radius:6px;display:grid;place-items:center;font-weight:900;font-size:.7rem;box-shadow:var(--mt-hi)}
 </style>
 
 </head>
@@ -1239,7 +1286,7 @@ a.dd-r.is-perf{background:rgba(61,220,151,.2)}a.dd-r.is-cperf{background:rgba(25
   <section class="view" id="v-donnees" hidden>
     <div class="page-h"><h1>Données</h1><p>Connexion, base de matchs et exports</p></div>
     <div id="dataOut"></div>
-    <p class="small muted appver">Version de l'appli indépendante : <b>113</b> du 06/12/2026</p>
+    <p class="small muted appver">Version de l'appli indépendante : <b>115</b> du 06/12/2026</p>
   </section>
 </div>
 </main>
@@ -1694,7 +1741,7 @@ function podium(t) {
   else Object.keys(t.place).forEach(function (n) { at[t.place[n]] = n; });
   function col(p) {
     var n = at[p], parts = n ? splitName(n) : ['', '—'];
-    return '<div class="col c' + p + '">' + (p === 1 ? '<svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16l-1.5-10-4.5 4-2-6-2 6-4.5-4z"/></svg>' : '') +
+    return '<div class="col c' + p + '">' + (n ? '<span class="tmed g' + p + '" aria-hidden="true"><span class="m-ring"><span class="av mt' + p + (PHOTOS[n] ? ' ph' : '') + '">' + avIn(n) + '</span></span><span class="m-plate mt' + p + '">' + p + '</span></span>' : '') +
       '<div class="who"><span class="fn">' + esc(parts[0]) + '</span>' +
       (n ? '<a class="ln pl" href="#joueur" data-p="' + esc(n) + '" style="color:inherit;text-decoration:none">' + esc(parts[1]) + '</a>' : '<span class="ln muted">—</span>') +
       '</div><div class="step s' + p + (n ? '' : ' off') + '">' + p + '</div></div>';
@@ -2944,7 +2991,7 @@ function renderHome() {
     if (!it) return '<div class="c c' + r + '"></div>';
     var p = splitName(it.n);
     var sl = selDe(it.n);
-    return '<div class="c c' + r + (sl ? ' c-sel' : '') + '">' + (sl ? '<span class="c-tag">Sélection</span>' : '') + '<span class="av g' + r + (sl ? ' sel' + sl.k[0] : '') + '">' + avIn(it.n) + '</span>' + (sl ? '<span class="mks">' + marques(it.n) + '</span>' : '') +
+    return '<div class="c c' + r + (sl ? ' c-sel' : '') + '">' + (sl ? '<span class="c-tag">Sélection</span>' : '') + '<span class="medal m' + r + '"><span class="m-rib" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-ring"><span class="av g' + r + (sl ? ' sel' + sl.k[0] : '') + (PHOTOS[it.n] ? ' ph' : '') + '">' + avIn(it.n) + '</span></span><span class="m-plate" aria-hidden="true">' + r + '</span></span>' + (sl ? '<span class="mks">' + marques(it.n) + '</span>' : '') +
       '<span class="fn">' + esc(p[0]) + '</span><a href="#joueur" data-p="' + esc(it.n) + '">' + esc(p[1]) +
       '</a><span class="v">' + it.v + '</span><span class="dd">' + it.d + '</span><span class="bar' + r + '"><b>' + r + '</b></span></div>';
   }
